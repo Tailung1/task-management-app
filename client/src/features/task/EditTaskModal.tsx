@@ -12,6 +12,7 @@ export default function EditTaskModal({
   const [description, setDescription] = useState(task.description ?? "");
   const [subTasks, setSubtasks] = useState<SubtaskInput[]>(task.subtasks);
   const [titleError, setTitleError] = useState("");
+  const [subtaskErrors, setSubtaskErrors] = useState<string[]>([]);
   const updateTaskMutation = useUpdateTask(boardId);
   const { setActiveModal } = useModalContext();
 
@@ -19,15 +20,18 @@ export default function EditTaskModal({
   const [newSubtaskTitle, setNewSubtaskTitle] = useState("");
   const [subtaskError, setSubtaskError] = useState(false);
 
-  const handleSubtaskRemove = (id: string | undefined) => {
-    if (!id) return;
-    setSubtasks((prev) => prev.filter((subtask) => subtask.id !== id));
+  const handleSubtaskRemove = (index: number) => {
+    setSubtasks((prev) => prev.filter((_, currentIndex) => currentIndex !== index));
+    setSubtaskErrors((prev) => prev.filter((_, currentIndex) => currentIndex !== index));
   };
 
-  const handleSubtaskTitleChange = (id: string | undefined, title: string) => {
+  const handleSubtaskTitleChange = (id: string | undefined, title: string, index: number) => {
     if (!id) return;
     setSubtasks((prev) =>
       prev.map((subtask) => (subtask.id === id ? { ...subtask, title } : subtask)),
+    );
+    setSubtaskErrors((prev) =>
+      prev.map((error, currentIndex) => (currentIndex === index ? "" : error)),
     );
   };
 
@@ -39,6 +43,7 @@ export default function EditTaskModal({
 
   const handleSubmit = (event: React.SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (updateTaskMutation.isPending) return;
 
     if (!title.trim()) {
       setTitleError("Can't be empty");
@@ -46,10 +51,14 @@ export default function EditTaskModal({
     }
     setTitleError("");
 
+    const errors = subTasks.map((subtask) => (subtask.title.trim() ? "" : "Can't be empty"));
+    setSubtaskErrors(errors);
+
     if (isAddingSubtask && !newSubtaskTitle.trim()) {
       setSubtaskError(true);
       return;
     }
+    if (errors.some(Boolean)) return;
 
     const updatedSubtasks = isAddingSubtask
       ? [
@@ -160,19 +169,34 @@ export default function EditTaskModal({
                 <input
                   type='text'
                   value={subtask.title}
-                  onChange={(event) => handleSubtaskTitleChange(subtask.id, event.target.value)}
+                  onChange={(event) =>
+                    handleSubtaskTitleChange(subtask.id, event.target.value, index)
+                  }
                   maxLength={255}
+                  aria-invalid={Boolean(subtaskErrors[index])}
+                  aria-describedby={
+                    subtaskErrors[index] ? `edit-subtask-error-${index}` : undefined
+                  }
                   className='flex-1 rounded border border-gray-300 bg-white px-4 py-3 text-sm text-[#20212C] outline-none focus:border-[#635FC7] dark:border-gray-600 dark:bg-[#2B2C37] dark:text-white'
                 />
 
                 <button
                   type='button'
-                  onClick={() => handleSubtaskRemove(subtask.id)}
+                  onClick={() => handleSubtaskRemove(index)}
                   className='text-gray-400 transition hover:text-red-500'
-                  aria-label='Remove subtask'
+                  aria-label={`Remove subtask ${index + 1}`}
                 >
                   <X size={18} />
                 </button>
+                {subtaskErrors[index] && (
+                  <span
+                    id={`edit-subtask-error-${index}`}
+                    role='alert'
+                    className='sr-only'
+                  >
+                    {subtaskErrors[index]}
+                  </span>
+                )}
               </div>
             ))}
           </div>
@@ -219,10 +243,16 @@ export default function EditTaskModal({
 
         <button
           type='submit'
-          className='w-full rounded-full bg-[#635FC7] px-4 py-3 text-sm font-bold text-white transition hover:bg-[#5046A8]'
+          disabled={updateTaskMutation.isPending}
+          className='w-full rounded-full bg-[#635FC7] px-4 py-3 text-sm font-bold text-white transition hover:bg-[#5046A8] disabled:cursor-not-allowed disabled:opacity-60'
         >
-          Save Changes
+          {updateTaskMutation.isPending ? "Saving..." : "Save Changes"}
         </button>
+        {updateTaskMutation.isError && (
+          <p className='text-sm text-red-500' role='alert'>
+            {updateTaskMutation.error.message}
+          </p>
+        )}
       </form>
     </div>
   );
