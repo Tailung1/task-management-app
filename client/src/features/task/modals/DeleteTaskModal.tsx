@@ -7,6 +7,8 @@ export default function DeleteTaskModal({ taskId, boardId }: DeleteTaskVariables
   const deleteTask = useDeleteTask();
 
   function handleDelete({ taskId, boardId }: DeleteTaskVariables) {
+    if (deleteTask.isPending) return;
+
     deleteTask.mutate(
       { taskId, boardId },
       {
@@ -24,13 +26,20 @@ export default function DeleteTaskModal({ taskId, boardId }: DeleteTaskVariables
         This action cannot be undone.
       </p>
 
+      {deleteTask.isError && (
+        <p className='mb-4 text-sm text-red-500' role='alert'>
+          {deleteTask.error.message}
+        </p>
+      )}
+
       <div className='flex flex-col gap-3'>
         <button
           type='button'
           onClick={() => handleDelete({ taskId, boardId })}
-          className='w-full cursor-pointer rounded-full bg-[#EA5555] py-3 text-sm font-bold text-white transition-colors hover:bg-[#FF6B6B]'
+          disabled={deleteTask.isPending}
+          className='w-full cursor-pointer rounded-full bg-[#EA5555] py-3 text-sm font-bold text-white transition-colors hover:bg-[#FF6B6B] disabled:cursor-not-allowed disabled:opacity-60'
         >
-          Delete
+          {deleteTask.isPending ? "Deleting..." : "Delete"}
         </button>
 
         <button
