@@ -21,19 +21,25 @@ export default function TaskDetailsModal({
   const completedCount = subtasks.filter((subtask) => subtask.isCompleted).length;
 
   const toggleSubtask = (id: string) => {
+    if (updateTaskMutation.isPending) return;
+
     const updatedSubtasks = subtasks.map((subtask) =>
       subtask.id === id ? { ...subtask, isCompleted: !subtask.isCompleted } : subtask,
     );
-    setSubtasks(updatedSubtasks);
-    updateTaskMutation.mutate({
-      taskId: task.id,
-      boardId,
-      data: {
-        title: task.title,
-        description: task.description ?? null,
-        subtasks: updatedSubtasks,
+    updateTaskMutation.mutate(
+      {
+        taskId: task.id,
+        boardId,
+        data: {
+          title: task.title,
+          description: task.description ?? null,
+          subtasks: updatedSubtasks,
+        },
       },
-    });
+      {
+        onSuccess: () => setSubtasks(updatedSubtasks),
+      },
+    );
   };
 
   return (
@@ -99,6 +105,12 @@ export default function TaskDetailsModal({
           <p className='mb-4 text-sm text-gray-500 dark:text-gray-400'>{task.description}</p>
         )}
 
+        {updateTaskMutation.isError && (
+          <p className='mb-3 text-sm text-red-500' role='alert'>
+            {updateTaskMutation.error.message}
+          </p>
+        )}
+
         <div className='space-y-2'>
           {subtasks.map((subtask) => {
             const isCompleted = subtask.isCompleted;
@@ -108,8 +120,9 @@ export default function TaskDetailsModal({
                 key={subtask.id}
                 type='button'
                 aria-pressed={isCompleted}
+                disabled={updateTaskMutation.isPending}
                 onClick={() => toggleSubtask(subtask.id)}
-                className='flex w-full items-center gap-3 rounded bg-[#F4F4F5] px-3 py-3 text-left transition hover:bg-[#EDEDED] dark:bg-[#20212C] dark:hover:bg-[#262735]'
+                className='flex w-full items-center gap-3 rounded bg-[#F4F4F5] px-3 py-3 text-left transition hover:bg-[#EDEDED] disabled:cursor-not-allowed disabled:opacity-60 dark:bg-[#20212C] dark:hover:bg-[#262735]'
               >
                 <span
                   className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-sm border ${
