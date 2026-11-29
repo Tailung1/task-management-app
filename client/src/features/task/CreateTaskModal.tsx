@@ -38,6 +38,8 @@ export default function CreateTaskModal({ boardId, boardColumns }: CreateTaskMod
 
   function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (createTaskMutation.isPending) return;
+
     setTitleError(title.trim() ? "" : "Can't be empty");
     setSubtaskErrors(subtasks.map((subtask) => (subtask.title.trim() ? "" : "Can't be empty")));
     setStatusError(!selectedColumn);
@@ -82,6 +84,7 @@ export default function CreateTaskModal({ boardId, boardColumns }: CreateTaskMod
           <input
             id='task-title'
             value={title}
+            maxLength={255}
             onChange={(e) => {
               setTitle(e.target.value);
               setTitleError("");
@@ -116,6 +119,7 @@ export default function CreateTaskModal({ boardId, boardColumns }: CreateTaskMod
         <textarea
           id='task-description'
           value={description}
+          maxLength={10000}
           onChange={(e) => setDescription(e.target.value)}
           placeholder="e.g. It's always good to take a break..."
           rows={4}
@@ -133,6 +137,7 @@ export default function CreateTaskModal({ boardId, boardColumns }: CreateTaskMod
               <div className='relative flex-1'>
                 <input
                   value={subtask.title}
+                  maxLength={255}
                   onChange={(e) => updateSubtask(index, e.target.value)}
                   placeholder='e.g. Make a cup of coffee'
                   aria-label={`Subtask ${index + 1}`}
@@ -241,10 +246,16 @@ export default function CreateTaskModal({ boardId, boardColumns }: CreateTaskMod
 
       <button
         type='submit'
-        className='w-full cursor-pointer rounded-full bg-[#635FC7] py-3 text-sm font-bold text-white transition-colors hover:bg-[#7A75E0]'
+        disabled={createTaskMutation.isPending}
+        className='w-full cursor-pointer rounded-full bg-[#635FC7] py-3 text-sm font-bold text-white transition-colors hover:bg-[#7A75E0] disabled:cursor-not-allowed disabled:opacity-60'
       >
-        Create Task
+        {createTaskMutation.isPending ? "Creating..." : "Create Task"}
       </button>
+      {createTaskMutation.isError && (
+        <p className='mt-3 text-sm text-red-500' role='alert'>
+          {createTaskMutation.error.message}
+        </p>
+      )}
     </form>
   );
 }
