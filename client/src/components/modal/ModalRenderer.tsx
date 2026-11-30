@@ -2,7 +2,7 @@ import { useModalContext } from "../../contexts/ModalContext";
 import CreateBoardModal from "../../features/board/components/modals/CreateBoardModal";
 import CreateColumnModal from "../../features/column/CreateColumnModal";
 import ModalOverlay from "./ModalOverlay";
-import CreateTaskModal from "../../features/task/CreateTaskModal";
+import CreateTaskModal from "../../features/task/modals/CreateTaskModal";
 import TaskDetailsModal from "../../features/task/modals/TaskDetailsModal";
 import EditTaskModal from "../../features/task/EditTaskModal";
 import BoardActionModal from "../../features/board/components/modals/BoardActionModal";

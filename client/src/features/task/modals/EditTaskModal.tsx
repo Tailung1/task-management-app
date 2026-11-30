@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { X } from "lucide-react";
-import type { SubtaskInput, TaskDetailsModalProps } from "./task.types";
-import { useUpdateTask } from "./task.queries";
-import { useModalContext } from "../../contexts/ModalContext";
+import type { SubtaskInput, TaskDetailsModalProps } from "./../task.types";
+import { useUpdateTask } from "./../task.queries";
+import { useModalContext } from "../../../contexts/ModalContext";
 
 export default function EditTaskModal({
   task,
@@ -134,7 +134,11 @@ export default function EditTaskModal({
             }`}
           />
           {titleError && (
-            <p id='edit-task-title-error' role='alert' className='mt-2 text-xs font-medium text-red-500'>
+            <p
+              id='edit-task-title-error'
+              role='alert'
+              className='mt-2 text-xs font-medium text-red-500'
+            >
               {titleError}
             </p>
           )}
@@ -189,11 +193,7 @@ export default function EditTaskModal({
                   <X size={18} />
                 </button>
                 {subtaskErrors[index] && (
-                  <span
-                    id={`edit-subtask-error-${index}`}
-                    role='alert'
-                    className='sr-only'
-                  >
+                  <span id={`edit-subtask-error-${index}`} role='alert' className='sr-only'>
                     {subtaskErrors[index]}
                   </span>
                 )}
