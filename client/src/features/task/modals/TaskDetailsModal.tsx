@@ -13,7 +13,7 @@ export default function TaskDetailsModal({
 }: TaskDetailsModalProps & { boardId: string }) {
   const { setActiveModal } = useModalContext();
   const [subtasks, setSubtasks] = useState(task.subtasks);
-  const updateTaskMutation = useUpdateTask(boardId);
+  const updateTaskMutation = useUpdateTask();
   const [status, setStatus] = useState(task.status);
   const [showStatusMenu, setShowStatusMenu] = useState(false);
   const [showTaskMenu, setShowTaskMenu] = useState(false);

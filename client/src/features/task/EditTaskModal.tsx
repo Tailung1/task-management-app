@@ -13,7 +13,7 @@ export default function EditTaskModal({
   const [subTasks, setSubtasks] = useState<SubtaskInput[]>(task.subtasks);
   const [titleError, setTitleError] = useState("");
   const [subtaskErrors, setSubtaskErrors] = useState<string[]>([]);
-  const updateTaskMutation = useUpdateTask(boardId);
+  const updateTaskMutation = useUpdateTask();
   const { setActiveModal } = useModalContext();
 
   const [isAddingSubtask, setIsAddingSubtask] = useState(false);
