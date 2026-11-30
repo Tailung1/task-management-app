@@ -1,11 +1,17 @@
+import type { Board } from "../board/board.types";
 import type { BoardColumn } from "../column/column.types";
 
 interface Task {
   id: string;
   title: string;
+  columnId: string;
   description?: string;
   status: string;
   subtasks: Subtask[];
+}
+interface TaskStatusObjet {
+  id: string;
+  name: string;
 }
 
 interface Subtask {
@@ -55,7 +61,7 @@ type CreateTaskModalProps = {
 
 type TaskDetailsModalProps = {
   task: Task;
-  boardName: string;
+  board: Board;
 };
 
 type DeleteTaskVariables = {
@@ -65,6 +71,7 @@ type DeleteTaskVariables = {
 
 export type {
   Task,
+  TaskStatusObjet,
   Subtask,
   SubtaskInput,
   CreateTaskInput,

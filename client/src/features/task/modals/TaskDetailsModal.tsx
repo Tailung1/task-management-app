@@ -4,19 +4,15 @@ import { useModalContext } from "../../../contexts/ModalContext";
 import type { TaskDetailsModalProps } from "../task.types";
 import { useUpdateTask } from "../task.queries";
 
-const statuses = ["Todo", "Doing", "Done"];
-
-export default function TaskDetailsModal({
-  task,
-  boardName,
-  boardId,
-}: TaskDetailsModalProps & { boardId: string }) {
+export default function TaskDetailsModal({ task, board }: TaskDetailsModalProps) {
   const { setActiveModal } = useModalContext();
   const [subtasks, setSubtasks] = useState(task.subtasks);
   const updateTaskMutation = useUpdateTask();
-  const [status, setStatus] = useState(task.status);
+  const [columnId, setColumnId] = useState(task.columnId);
   const [showStatusMenu, setShowStatusMenu] = useState(false);
   const [showTaskMenu, setShowTaskMenu] = useState(false);
+
+  const currentColumn = board.columns.find((column) => column.id === columnId);
 
   const completedCount = subtasks.filter((subtask) => subtask.isCompleted).length;
 
@@ -29,7 +25,7 @@ export default function TaskDetailsModal({
     updateTaskMutation.mutate(
       {
         taskId: task.id,
-        boardId,
+        boardId: board.id,
         data: {
           title: task.title,
           description: task.description ?? null,
@@ -48,7 +44,7 @@ export default function TaskDetailsModal({
         <div>
           <h2 className='text-lg font-bold text-[#20212C] dark:text-white'>{task.title}</h2>
 
-          <p className='mt-1 text-sm text-gray-500 dark:text-gray-400'>From {boardName}</p>
+          <p className='mt-1 text-sm text-gray-500 dark:text-gray-400'>From {board.name}</p>
         </div>
 
         <div className='relative flex items-center gap-1'>
@@ -85,7 +81,7 @@ export default function TaskDetailsModal({
               </button>
 
               <button
-              onClick={()=>setActiveModal("delete-task")}
+                onClick={() => setActiveModal("delete-task")}
                 type='button'
                 className='w-full px-4 py-2 text-left text-sm text-red-500 hover:bg-gray-100 dark:hover:bg-[#2B2C37]'
               >
@@ -161,7 +157,7 @@ export default function TaskDetailsModal({
           onClick={() => setShowStatusMenu((current) => !current)}
           className='flex w-full items-center justify-between rounded border border-gray-300 bg-white px-4 py-3 text-sm font-medium text-[#20212C] dark:border-gray-600 dark:bg-[#2B2C37] dark:text-white'
         >
-          {status}
+          {currentColumn?.name ?? "Unknown column"}
 
           <ChevronDown
             size={18}
@@ -175,21 +171,21 @@ export default function TaskDetailsModal({
             id='task-status-menu'
             className='absolute left-0 right-0 bottom-0 z-10 rounded-md border border-gray-200 bg-white shadow-lg dark:border-gray-600 dark:bg-[#2B2C37]'
           >
-            {statuses.map((option) => (
+            {board.columns.map((column: { id: string; name: string }) => (
               <button
-                key={option}
+                key={column.id}
                 type='button'
                 onClick={() => {
-                  setStatus(option);
+                  setColumnId(column.id);
                   setShowStatusMenu(false);
                 }}
                 className={`block w-full px-4 py-3 text-left text-sm transition hover:bg-gray-100 dark:hover:bg-[#20212C] ${
-                  option === status
+                  column.id === columnId
                     ? "font-semibold text-[#635FC7]"
                     : "text-[#20212C] dark:text-white"
                 }`}
               >
-                {option}
+                {column.name}
               </button>
             ))}
           </div>

@@ -25,7 +25,7 @@ export default function MainLayout() {
       <main className='flex flex-1 overflow-y-hidden scrollbar  bg-[#f2f2f3] dark:bg-[#20212C] '>
         <Outlet />
       </main>
-      {activeModal === "create-board" && <ModalRenderer task={null} boardName='' />}
+      {activeModal === "create-board" && <ModalRenderer task={null} />}
     </div>
   );
 }

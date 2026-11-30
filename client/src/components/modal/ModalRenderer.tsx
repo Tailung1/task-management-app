@@ -12,11 +12,10 @@ import DeleteTaskModal from "../../features/task/modals/DeleteTaskModal";
 
 type ModalRendererProps = {
   task: Task | null;
-  boardName: string;
   board?: Board;
 };
 
-export default function ModalRenderer({ task, boardName, board }: ModalRendererProps) {
+export default function ModalRenderer({ task, board }: ModalRendererProps) {
   const { activeModal } = useModalContext();
   let activeModalForDisplay;
   switch (activeModal) {
@@ -44,9 +43,7 @@ export default function ModalRenderer({ task, boardName, board }: ModalRendererP
       break;
     case "show-task-details":
       if (task && board) {
-        activeModalForDisplay = (
-          <TaskDetailsModal task={task} boardName={boardName} boardId={board.id} />
-        );
+        activeModalForDisplay = <TaskDetailsModal task={task} board={board} />;
       }
       break;
     case "delete-task":

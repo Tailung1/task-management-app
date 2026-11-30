@@ -1,9 +1,9 @@
 import { useState, type SubmitEvent } from "react";
 import { ChevronDown, Plus, X } from "lucide-react";
-import type { CreateTaskModalProps, SubtaskInput } from "./task.types";
-import type { BoardColumn } from "../column/column.types";
-import { useCreateTask } from "./task.queries";
-import { useModalContext } from "../../contexts/ModalContext";
+import type { CreateTaskModalProps, SubtaskInput } from "./../task.types";
+import type { BoardColumn } from "../../column/column.types";
+import { useCreateTask } from "./../task.queries";
+import { useModalContext } from "../../../contexts/ModalContext";
 
 export default function CreateTaskModal({ boardId, boardColumns }: CreateTaskModalProps) {
   const statusOptions = boardColumns;

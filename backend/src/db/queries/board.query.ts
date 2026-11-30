@@ -67,6 +67,7 @@ export const findBoardDetailsById = async (boardId: string, userId: string) => {
       name: string;
       tasks: {
         id: string;
+        columnId: string;
         title: string;
         description: string;
         status: string;
@@ -98,6 +99,7 @@ export const findBoardDetailsById = async (boardId: string, userId: string) => {
       task = {
         id: row.task_id,
         title: row.task_title,
+        columnId: row.column_id,
         description: row.task_description ?? "",
         status: row.task_status,
         subtasks: [],

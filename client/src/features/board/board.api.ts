@@ -28,6 +28,7 @@ function decodeTask(value: unknown): Task {
     !isRecord(value) ||
     typeof value.id !== "string" ||
     typeof value.title !== "string" ||
+    typeof value.column_id !== "string" ||
     typeof value.description !== "string" ||
     typeof value.status !== "string" ||
     !Array.isArray(value.subtasks)
@@ -55,6 +56,7 @@ function decodeTask(value: unknown): Task {
   return {
     id: value.id,
     title: value.title,
+    columnId: value.column_id,
     description: value.description,
     status: value.status,
     subtasks,
