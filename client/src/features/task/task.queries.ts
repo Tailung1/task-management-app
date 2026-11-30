@@ -13,11 +13,11 @@ export const useCreateTask = (boardId: string) => {
   });
 };
 
-export const useUpdateTask = (boardId: string) => {
+export const useUpdateTask = () => {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (input: UpdateTaskVariables) => updateTask(input),
-    onSuccess: () => {
+    onSuccess: (_, { boardId }) => {
       queryClient.invalidateQueries({ queryKey: boardKeys.detail(boardId) });
     },
   });
