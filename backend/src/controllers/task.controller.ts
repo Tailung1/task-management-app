@@ -1,5 +1,10 @@
 import type { Request, Response } from "express";
-import { addTask, editTask, removeTask } from "../services/task.service.js";
+import {
+  addTask,
+  editTask,
+  removeTask,
+  moveTaskToColumn,
+} from "../services/task.service.js";
 import { isRequestBody, isUuid } from "../utils/request.validation.js";
 
 export const createTaskController = async (req: Request, res: Response) => {
@@ -151,10 +156,42 @@ export const updateTaskController = async (req: Request, res: Response) => {
   }
 };
 
+export const updateTaskStatusController = async (req: Request, res: Response) => {
+  try {
+    if (!isRequestBody(req.body)) {
+      res.status(400).json({ message: "Invalid request body" });
+      return;
+    }
+
+    const { taskId, columnId } = req.body;
+
+    if (!isUuid(taskId)) {
+      res.status(400).json({ message: "Invalid task ID" });
+      return;
+    }
+    if (!isUuid(columnId)) {
+      res.status(400).json({ message: "Invalid column ID" });
+      return;
+    }
+
+    const task = await moveTaskToColumn(taskId, columnId, req.user.id);
+
+    if (!task) {
+      res.status(404).json({ message: "Task or column not found" });
+      return;
+    }
+
+    res.status(200).json(task);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ message: "Failed to update task status" });
+  }
+};
+
 export const deleteTaskController = async (req: Request, res: Response) => {
   try {
     const { taskId } = req.params;
-    
+
     if (!isUuid(taskId)) {
       res.status(400).json({ message: "Invalid task ID" });
       return;

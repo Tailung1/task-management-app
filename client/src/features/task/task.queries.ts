@@ -5,7 +5,7 @@ import type {
   CreateTaskVariables,
   UpdateTaskVariables,
   DeleteTaskVariables,
-  UpdateTaskStatusVariables,
+  UpdateTaskStatusVariables
 } from "./task.types";
 
 export const useCreateTask = (boardId: string) => {

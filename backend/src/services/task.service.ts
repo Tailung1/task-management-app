@@ -1,4 +1,9 @@
-import { createTask, updateTask, deleteTask } from "../db/queries/task.query.js";
+import {
+  createTask,
+  updateTask,
+  deleteTask,
+  updateTaskStatus,
+} from "../db/queries/task.query.js";
 
 export type SubtaskInput = { id?: string; title: string; isCompleted: boolean };
 
@@ -21,6 +26,10 @@ export const editTask = async (
   subtasks?: SubtaskInput[],
 ) => {
   return updateTask(taskId, userId, title, description, subtasks);
+};
+
+export const moveTaskToColumn = async (taskId: string, columnId: string, userId: string) => {
+  return updateTaskStatus(taskId, userId, columnId);
 };
 
 export const removeTask = async (taskId: string, userId: string) => {

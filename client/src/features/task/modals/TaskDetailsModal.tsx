@@ -33,9 +33,7 @@ export default function TaskDetailsModal({ task, board }: TaskDetailsModalProps)
         },
       },
       {
-        onSuccess: () => {
-          (setSubtasks(updatedSubtasks), setShowStatusMenu(false));
-        },
+        onSuccess: () => setSubtasks(updatedSubtasks),
       },
     );
   };
@@ -44,7 +42,9 @@ export default function TaskDetailsModal({ task, board }: TaskDetailsModalProps)
     updateTaskStatusMutation.mutate(
       { taskId: task.id, columnId },
       {
-        onSuccess: () => setColumnId(columnId),
+        onSuccess: () => {
+          (setColumnId(columnId), setActiveModal(null));
+        },
       },
     );
   };

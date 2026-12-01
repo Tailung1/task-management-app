@@ -171,3 +171,47 @@ export const deleteTask = async (taskId: string, userId: string) => {
 
   return result.rows[0] ?? null;
 };
+
+export const updateTaskStatus = async (taskId: string, userId: string, columnId: string) => {
+  const result = await pool.query(
+    `
+      UPDATE tasks AS task
+      SET
+        column_id = target_column.id,
+        position = CASE
+          WHEN task.column_id = target_column.id THEN task.position
+          ELSE COALESCE(
+            (
+              SELECT MAX(destination_task.position) + 1
+              FROM tasks AS destination_task
+              WHERE destination_task.column_id = target_column.id
+            ),
+            0
+          )
+        END,
+        updated_at = NOW()
+      FROM columns AS target_column
+      JOIN boards AS target_board ON target_board.id = target_column.board_id
+      WHERE task.id = $1
+        AND target_column.id = $2
+        AND target_board.user_id = $3
+        AND EXISTS (
+          SELECT 1
+          FROM columns AS source_column
+          WHERE source_column.id = task.column_id
+            AND source_column.board_id = target_column.board_id
+        )
+      RETURNING
+        task.id,
+        task.column_id,
+        task.title,
+        task.description,
+        task.position,
+        task.created_at,
+        task.updated_at;
+    `,
+    [taskId, columnId, userId],
+  );
+
+  return result.rows[0] ?? null;
+};
