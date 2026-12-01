@@ -101,7 +101,7 @@ export default function CreateColumnModal({ board }: { board: Board }) {
                   className={`h-11 w-full rounded-md border bg-transparent px-4 pr-28 text-sm text-[#20212C] outline-none transition placeholder:text-[#828FA3] dark:text-white ${
                     errors[index]
                       ? "border-[#EA5555] focus:border-[#EA5555] focus:ring-1 focus:ring-[#EA5555]"
-                      : "border-[#D9D9D9] focus:border-[#635FC7] focus:ring-1 focus:ring-[#635FC7] dark:border-[#4B4C5C] dark:focus:border-[#A8A4FF] dark:focus:ring-[#A8A4FF]"
+                      : "border-[#D9D9D9] focus:border-[#E66A4E] focus:ring-1 focus:ring-[#E66A4E] dark:border-[#4B4C5C] dark:focus:border-[#F39A7E] dark:focus:ring-[#F39A7E]"
                   }`}
                 />
 
@@ -131,7 +131,7 @@ export default function CreateColumnModal({ board }: { board: Board }) {
           type='button'
           onClick={addColumn}
           disabled={board.columns.length + columns.length >= 50}
-          className='mt-4 flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#635FC7]/10 py-2.5 text-sm font-bold text-[#635FC7] hover:bg-[#635FC7]/20 disabled:cursor-not-allowed disabled:opacity-60'
+          className='mt-4 flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#E66A4E]/10 py-2.5 text-sm font-bold text-[#E66A4E] hover:bg-[#E66A4E]/20 disabled:cursor-not-allowed disabled:opacity-60'
         >
           <Plus size={18} />
           Add Another Column
@@ -141,7 +141,7 @@ export default function CreateColumnModal({ board }: { board: Board }) {
       <button
         type='submit'
         disabled={updateBoard.isPending}
-        className='w-full cursor-pointer rounded-full bg-[#635FC7] py-3 text-sm font-bold text-white hover:bg-[#7A75E0] disabled:cursor-not-allowed disabled:opacity-60'
+        className='w-full cursor-pointer rounded-full bg-[#E66A4E] py-3 text-sm font-bold text-white hover:bg-[#F39A7E] disabled:cursor-not-allowed disabled:opacity-60'
       >
         {updateBoard.isPending ? "Creating..." : "Create Columns"}
       </button>

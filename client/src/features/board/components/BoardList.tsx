@@ -38,9 +38,9 @@ export default function BoardList() {
       <button
         onClick={() => setActiveModal("create-board")}
         type='button'
-        className='mb-6 flex cursor-pointer items-center gap-2 text-[#7230db] transition-opacity duration-200 hover:opacity-70'
+        className='mb-6 flex cursor-pointer items-center gap-2 text-[#D95D39] transition-opacity duration-200 hover:opacity-70'
       >
-        <PanelsTopLeft size={20} strokeWidth={2} className='text-[#635FC7]' />
+        <PanelsTopLeft size={20} strokeWidth={2} className='text-[#E66A4E]' />
 
         <span className='flex items-center gap-1 text-[18px]'>
           <span aria-hidden='true'>+</span>

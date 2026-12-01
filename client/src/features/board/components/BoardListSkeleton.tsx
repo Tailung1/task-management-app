@@ -34,13 +34,13 @@ export default function BoardListSkeleton({ isFetching }: BoardListSkeletonProps
 
       <div className='mb-6 flex items-center gap-2'>
         <div
-          className={`h-5 w-5 shrink-0 rounded bg-[#7230db]/20 ${
+          className={`h-5 w-5 shrink-0 rounded bg-[#D95D39]/20 ${
             isFetching ? "animate-pulse" : ""
           }`}
         />
 
         <div
-          className={`h-7 w-40 rounded-full bg-[#7230db]/20 ${isFetching ? "animate-pulse" : ""}`}
+          className={`h-7 w-40 rounded-full bg-[#D95D39]/20 ${isFetching ? "animate-pulse" : ""}`}
         />
       </div>
 

@@ -84,7 +84,7 @@ export default function EditBoardModal({ board }: { board: Board }) {
           type='text'
           value={boardName}
           onChange={(e) => setBoardName(e.target.value)}
-          className='h-11 w-full rounded-md border border-[#D9D9D9] bg-transparent px-4 text-sm text-[#20212C] outline-none transition focus:border-[#635FC7] focus:ring-1 focus:ring-[#635FC7] dark:border-[#4B4C5C] dark:text-white'
+          className='h-11 w-full rounded-md border border-[#D9D9D9] bg-transparent px-4 text-sm text-[#20212C] outline-none transition focus:border-[#E66A4E] focus:ring-1 focus:ring-[#E66A4E] dark:border-[#4B4C5C] dark:text-white'
         />
       </div>
 
@@ -107,7 +107,7 @@ export default function EditBoardModal({ board }: { board: Board }) {
                 value={column.name}
                 onChange={(e) => updateColumnName(column.id, e.target.value)}
                 disabled={columnsMarkedForDeletion.has(column.id)}
-                className={`h-11 flex-1 rounded-md border border-[#D9D9D9] bg-transparent px-4 text-sm text-[#20212C] outline-none transition focus:border-[#635FC7] focus:ring-1 focus:ring-[#635FC7] dark:border-[#4B4C5C] dark:text-white ${
+                className={`h-11 flex-1 rounded-md border border-[#D9D9D9] bg-transparent px-4 text-sm text-[#20212C] outline-none transition focus:border-[#E66A4E] focus:ring-1 focus:ring-[#E66A4E] dark:border-[#4B4C5C] dark:text-white ${
                   columnsMarkedForDeletion.has(column.id) ? "line-through" : ""
                 }`}
               />
@@ -141,7 +141,7 @@ export default function EditBoardModal({ board }: { board: Board }) {
         <button
           type='button'
           onClick={addColumn}
-          className='mt-4 flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#635FC7]/10 py-2.5 text-sm font-bold text-[#635FC7] transition-colors hover:bg-[#635FC7]/20'
+          className='mt-4 flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#E66A4E]/10 py-2.5 text-sm font-bold text-[#E66A4E] transition-colors hover:bg-[#E66A4E]/20'
         >
           <Plus size={18} />
           Add New Column
@@ -152,7 +152,7 @@ export default function EditBoardModal({ board }: { board: Board }) {
         type='button'
         onClick={handleSubmit}
         disabled={!boardName.trim() || updateBoardMutation.isPending}
-        className='w-full cursor-pointer rounded-full bg-[#635FC7] py-3 text-sm font-bold text-white transition-colors hover:bg-[#7A75E0] disabled:cursor-not-allowed disabled:opacity-60'
+        className='w-full cursor-pointer rounded-full bg-[#E66A4E] py-3 text-sm font-bold text-white transition-colors hover:bg-[#F39A7E] disabled:cursor-not-allowed disabled:opacity-60'
       >
         {updateBoardMutation.isPending ? "Saving..." : "Save Changes"}
       </button>

@@ -81,12 +81,12 @@ export default function CreateBoardModal() {
                 text-sm text-[#20212C]
                 outline-none transition
                 placeholder:text-[#828FA3]
-                focus:border-[#635FC7]
-                focus:ring-1 focus:ring-[#635FC7]
+                focus:border-[#E66A4E]
+                focus:ring-1 focus:ring-[#E66A4E]
                 dark:border-[#4B4C5C]
                 dark:text-white
-                dark:focus:border-[#A8A4FF]
-                dark:focus:ring-[#A8A4FF]
+                dark:focus:border-[#F39A7E]
+                dark:focus:ring-[#F39A7E]
               '
           />
         </div>
@@ -110,10 +110,10 @@ export default function CreateBoardModal() {
                     bg-[#FAFAFA]
                     p-1.5
                     transition
-                    focus-within:border-[#635FC7]
+                    focus-within:border-[#E66A4E]
                     dark:border-[#454653]
                     dark:bg-[#20212C]
-                    dark:focus-within:border-[#A8A4FF]
+                    dark:focus-within:border-[#F39A7E]
                   '
               >
                 <button
@@ -148,10 +148,10 @@ export default function CreateBoardModal() {
                       rounded-md p-2
                       text-[#828FA3]
                       transition
-                      hover:bg-[#635FC7]/10
-                      hover:text-[#635FC7]
-                      dark:hover:bg-[#635FC7]/10
-                      dark:hover:text-[#A8A4FF]
+                      hover:bg-[#E66A4E]/10
+                      hover:text-[#E66A4E]
+                      dark:hover:bg-[#E66A4E]/10
+                      dark:hover:text-[#F39A7E]
                     '
                   aria-label={`Remove ${column || "column"}`}
                 >
@@ -172,14 +172,14 @@ export default function CreateBoardModal() {
                 border-[#D9D9D9]
                 py-2.5
                 text-sm font-bold
-                text-[#635FC7]
+                text-[#E66A4E]
                 transition
-                hover:border-[#635FC7]
-                hover:bg-[#635FC7]/5
+                hover:border-[#E66A4E]
+                hover:bg-[#E66A4E]/5
                 dark:border-[#4B4C5C]
-                dark:text-[#A8A4FF]
-                dark:hover:border-[#A8A4FF]
-                dark:hover:bg-[#635FC7]/10
+                dark:text-[#F39A7E]
+                dark:hover:border-[#F39A7E]
+                dark:hover:bg-[#E66A4E]/10
               '
           >
             <Plus size={16} />
@@ -200,11 +200,11 @@ export default function CreateBoardModal() {
           disabled={!boardName.trim() || createBoard.isPending}
           className='
               w-full rounded-full
-              bg-[#635FC7]
+              bg-[#E66A4E]
               py-3
               text-sm font-bold text-white
               transition
-              hover:bg-[#A8A4FF]
+              hover:bg-[#F39A7E]
               active:scale-[0.99]
               disabled:cursor-not-allowed disabled:opacity-60
             '

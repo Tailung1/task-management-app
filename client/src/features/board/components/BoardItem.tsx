@@ -12,7 +12,7 @@ export default function BoardItem({ board }: { board: BoardSummary }) {
     <Link
       to={slug}
       className={`flex w-67 md:w-55 items-center gap-2 rounded-r-3xl py-2.5 pl-8 ${
-        isActive ? "bg-[#7230db]" : "hover:bg-[#E9E7F8]"
+        isActive ? "bg-[#D95D39]" : "hover:bg-[#FCEDE7]"
       }`}
     >
       <PanelsTopLeft
