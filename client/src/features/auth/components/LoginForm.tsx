@@ -93,7 +93,7 @@ export default function LoginForm({
           <button
             type="button"
             onClick={() => onForgotPassword(email)}
-            className="text-xs font-semibold text-[#7230db] transition hover:text-[#5d20bd] dark:text-[#a66cff]"
+            className="text-xs font-semibold text-[#D95D39] transition hover:text-[#B84627] dark:text-[#F39A7E]"
           >
             Forgot password?
           </button>
@@ -131,7 +131,7 @@ export default function LoginForm({
       <button
         type="submit"
         disabled={isSubmitting}
-        className="h-12 w-full rounded-xl bg-[#7230db] text-sm font-bold text-white shadow-lg shadow-[#7230db]/20 transition hover:bg-[#6325c4] hover:shadow-[#7230db]/30 disabled:cursor-not-allowed disabled:opacity-60"
+        className="h-12 w-full rounded-xl bg-[#D95D39] text-sm font-bold text-white shadow-lg shadow-[#D95D39]/20 transition hover:bg-[#B84627] hover:shadow-[#D95D39]/30 disabled:cursor-not-allowed disabled:opacity-60"
       >
         {isSubmitting ? "Signing in..." : "Sign in"}
       </button>

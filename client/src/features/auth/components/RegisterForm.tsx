@@ -126,7 +126,7 @@ export default function RegisterForm({
       <button
         type='submit'
         disabled={isSubmitting}
-        className='h-12 w-full rounded-xl bg-[#7230db] text-sm font-bold text-white shadow-lg shadow-[#7230db]/20 transition hover:bg-[#6325c4] hover:shadow-[#7230db]/30 disabled:cursor-not-allowed disabled:opacity-60'
+        className='h-12 w-full rounded-xl bg-[#D95D39] text-sm font-bold text-white shadow-lg shadow-[#D95D39]/20 transition hover:bg-[#B84627] hover:shadow-[#D95D39]/30 disabled:cursor-not-allowed disabled:opacity-60'
       >
         {isSubmitting ? "Creating account..." : "Create account"}
       </button>

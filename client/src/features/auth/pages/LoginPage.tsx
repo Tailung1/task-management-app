@@ -96,7 +96,7 @@ export default function LoginPage() {
           Don&apos;t have an account?{" "}
           <Link
             to='/auth/register'
-            className='font-semibold text-[#7230db] transition hover:text-[#5d20bd] dark:text-[#a66cff]'
+            className='font-semibold text-[#D95D39] transition hover:text-[#B84627] dark:text-[#F39A7E]'
           >
             Create account
           </Link>

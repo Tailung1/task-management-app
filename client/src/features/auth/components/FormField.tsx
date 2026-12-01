@@ -67,7 +67,7 @@ export default function FormField({
           } text-sm text-[#2b2c37] outline-none transition placeholder:text-[#828fa3] dark:bg-[#2b2c37] dark:text-white ${
             error
               ? "border-red-500 focus:ring-2 focus:ring-red-500/15"
-              : "border-[#dfe3e8] focus:border-[#7230db] focus:ring-2 focus:ring-[#7230db]/15 dark:border-[#3e3f4e] dark:focus:border-[#a66cff]"
+              : "border-[#dfe3e8] focus:border-[#D95D39] focus:ring-2 focus:ring-[#D95D39]/15 dark:border-[#3e3f4e] dark:focus:border-[#F39A7E]"
           }`}
         />
 

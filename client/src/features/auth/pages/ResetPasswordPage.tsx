@@ -56,14 +56,14 @@ export default function ResetPasswordPage() {
         submitSuccess ? (
           <Link
             to='/auth/login'
-            className='font-semibold text-[#7230db] transition hover:text-[#5d20bd] dark:text-[#a66cff]'
+            className='font-semibold text-[#D95D39] transition hover:text-[#B84627] dark:text-[#F39A7E]'
           >
             Back to sign in
           </Link>
         ) : (
           <Link
             to='/auth/forgot-password'
-            className='font-semibold text-[#7230db] transition hover:text-[#5d20bd] dark:text-[#a66cff]'
+            className='font-semibold text-[#D95D39] transition hover:text-[#B84627] dark:text-[#F39A7E]'
           >
             Request a new reset link
           </Link>
