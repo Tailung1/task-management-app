@@ -95,7 +95,7 @@ export default function CreateTaskModal({ boardId, boardColumns }: CreateTaskMod
             className={`h-11 w-full rounded-md border bg-transparent px-4 pr-28 text-sm text-[#20212C] outline-none transition dark:text-white ${
               titleError
                 ? "border-[#EA5555] focus:border-[#EA5555] focus:ring-1 focus:ring-[#EA5555]"
-                : "border-[#D9D9D9] focus:border-[#635FC7] focus:ring-1 focus:ring-[#635FC7] dark:border-[#4B4C5C]"
+                : "border-[#D9D9D9] focus:border-[#E66A4E] focus:ring-1 focus:ring-[#E66A4E] dark:border-[#4B4C5C]"
             }`}
           />
           {titleError && (
@@ -123,7 +123,7 @@ export default function CreateTaskModal({ boardId, boardColumns }: CreateTaskMod
           onChange={(e) => setDescription(e.target.value)}
           placeholder="e.g. It's always good to take a break..."
           rows={4}
-          className='w-full resize-none rounded-md border border-[#D9D9D9] bg-transparent px-4 py-3 text-sm text-[#20212C] outline-none transition focus:border-[#635FC7] focus:ring-1 focus:ring-[#635FC7] dark:border-[#4B4C5C] dark:text-white'
+          className='w-full resize-none rounded-md border border-[#D9D9D9] bg-transparent px-4 py-3 text-sm text-[#20212C] outline-none transition focus:border-[#E66A4E] focus:ring-1 focus:ring-[#E66A4E] dark:border-[#4B4C5C] dark:text-white'
         />
       </div>
 
@@ -146,7 +146,7 @@ export default function CreateTaskModal({ boardId, boardColumns }: CreateTaskMod
                   className={`h-11 w-full rounded-md border bg-transparent px-4 pr-28 text-sm text-[#20212C] outline-none transition dark:text-white ${
                     subtaskErrors[index]
                       ? "border-[#EA5555] focus:border-[#EA5555] focus:ring-1 focus:ring-[#EA5555]"
-                      : "border-[#D9D9D9] focus:border-[#635FC7] focus:ring-1 focus:ring-[#635FC7] dark:border-[#4B4C5C]"
+                      : "border-[#D9D9D9] focus:border-[#E66A4E] focus:ring-1 focus:ring-[#E66A4E] dark:border-[#4B4C5C]"
                   }`}
                 />
 
@@ -176,7 +176,7 @@ export default function CreateTaskModal({ boardId, boardColumns }: CreateTaskMod
         <button
           type='button'
           onClick={addSubtask}
-          className='mt-4 flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#635FC7]/10 py-2.5 text-sm font-bold text-[#635FC7] transition-colors hover:bg-[#635FC7]/20'
+          className='mt-4 flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#E66A4E]/10 py-2.5 text-sm font-bold text-[#E66A4E] transition-colors hover:bg-[#E66A4E]/20'
         >
           <Plus size={18} />
           Add New Subtask
@@ -199,7 +199,7 @@ export default function CreateTaskModal({ boardId, boardColumns }: CreateTaskMod
           className={`flex h-11 w-full cursor-pointer items-center justify-between rounded-md border bg-transparent px-4 text-left text-sm outline-none transition focus:ring-1 dark:text-white ${
             statusError
               ? "border-[#EA5555] focus:border-[#EA5555] focus:ring-[#EA5555]"
-              : "border-[#D9D9D9] focus:border-[#635FC7] focus:ring-[#635FC7] dark:border-[#4B4C5C]"
+              : "border-[#D9D9D9] focus:border-[#E66A4E] focus:ring-[#E66A4E] dark:border-[#4B4C5C]"
           }`}
         >
           <span id='task-status-value' className={selectedColumn ? "" : "text-[#828FA3]"}>
@@ -208,7 +208,7 @@ export default function CreateTaskModal({ boardId, boardColumns }: CreateTaskMod
           <ChevronDown
             size={18}
             aria-hidden='true'
-            className={`text-[#635FC7] transition-transform dark:text-[#A8A4FF] ${
+            className={`text-[#E66A4E] transition-transform dark:text-[#F39A7E] ${
               showStatusMenu ? "rotate-180" : ""
             }`}
           />
@@ -233,7 +233,7 @@ export default function CreateTaskModal({ boardId, boardColumns }: CreateTaskMod
                 }}
                 className={`w-full px-4 py-2 text-left text-sm transition hover:bg-gray-100 dark:hover:bg-[#2B2C37] ${
                   selectedColumn?.id === option.id
-                    ? "font-semibold text-[#635FC7] dark:text-[#A8A4FF]"
+                    ? "font-semibold text-[#E66A4E] dark:text-[#F39A7E]"
                     : "text-[#20212C] dark:text-white"
                 }`}
               >
@@ -247,7 +247,7 @@ export default function CreateTaskModal({ boardId, boardColumns }: CreateTaskMod
       <button
         type='submit'
         disabled={createTaskMutation.isPending}
-        className='w-full cursor-pointer rounded-full bg-[#635FC7] py-3 text-sm font-bold text-white transition-colors hover:bg-[#7A75E0] disabled:cursor-not-allowed disabled:opacity-60'
+        className='w-full cursor-pointer rounded-full bg-[#E66A4E] py-3 text-sm font-bold text-white transition-colors hover:bg-[#F39A7E] disabled:cursor-not-allowed disabled:opacity-60'
       >
         {createTaskMutation.isPending ? "Creating..." : "Create Task"}
       </button>

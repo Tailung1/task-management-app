@@ -44,7 +44,7 @@ export default function MobileHeader() {
         <button
           onClick={handleModalOpen}
           type='button'
-          className='flex cursor-pointer items-center gap-2 rounded-[30px] bg-[#635FC7] px-3 py-3 text-white hover:bg-[#7A75E0]'
+          className='flex cursor-pointer items-center gap-2 rounded-[30px] bg-[#E66A4E] px-3 py-3 text-white hover:bg-[#F39A7E]'
           aria-label='Add New Task'
         >
           {" "}

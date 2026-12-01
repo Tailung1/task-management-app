@@ -130,7 +130,7 @@ export default function EditTaskModal({
             className={`w-full rounded border bg-white px-4 py-3 text-sm text-[#20212C] outline-none focus:ring-1 dark:bg-[#2B2C37] dark:text-white ${
               titleError
                 ? "border-red-500 focus:border-red-500 focus:ring-red-500"
-                : "border-gray-300 focus:border-[#635FC7] dark:border-gray-600"
+                : "border-gray-300 focus:border-[#E66A4E] dark:border-gray-600"
             }`}
           />
           {titleError && (
@@ -158,7 +158,7 @@ export default function EditTaskModal({
             onChange={(event) => setDescription(event.target.value)}
             rows={4}
             maxLength={10000}
-            className='w-full resize-none rounded border border-gray-300 bg-white px-4 py-3 text-sm text-[#20212C] outline-none focus:border-[#635FC7] dark:border-gray-600 dark:bg-[#2B2C37] dark:text-white'
+            className='w-full resize-none rounded border border-gray-300 bg-white px-4 py-3 text-sm text-[#20212C] outline-none focus:border-[#E66A4E] dark:border-gray-600 dark:bg-[#2B2C37] dark:text-white'
           />
         </div>
 
@@ -181,7 +181,7 @@ export default function EditTaskModal({
                   aria-describedby={
                     subtaskErrors[index] ? `edit-subtask-error-${index}` : undefined
                   }
-                  className='flex-1 rounded border border-gray-300 bg-white px-4 py-3 text-sm text-[#20212C] outline-none focus:border-[#635FC7] dark:border-gray-600 dark:bg-[#2B2C37] dark:text-white'
+                  className='flex-1 rounded border border-gray-300 bg-white px-4 py-3 text-sm text-[#20212C] outline-none focus:border-[#E66A4E] dark:border-gray-600 dark:bg-[#2B2C37] dark:text-white'
                 />
 
                 <button
@@ -216,7 +216,7 @@ export default function EditTaskModal({
                   }
                 }}
                 placeholder='Enter subtask title'
-                className={`min-w-0 flex-1 rounded border bg-white px-4 py-3 text-sm outline-none focus:border-[#635FC7] dark:bg-[#2B2C37] dark:text-white ${
+                className={`min-w-0 flex-1 rounded border bg-white px-4 py-3 text-sm outline-none focus:border-[#E66A4E] dark:bg-[#2B2C37] dark:text-white ${
                   subtaskError ? "border-red-500" : "border-gray-300 dark:border-gray-600"
                 }`}
               />
@@ -234,7 +234,7 @@ export default function EditTaskModal({
             <button
               type='button'
               onClick={() => setIsAddingSubtask(true)}
-              className='mt-3 w-full rounded-full bg-[#F0EFFA] px-4 py-3 text-sm font-bold text-[#635FC7] transition hover:bg-[#E5E3F5] dark:bg-white dark:hover:bg-gray-200'
+              className='mt-3 w-full rounded-full bg-[#FCEDE7] px-4 py-3 text-sm font-bold text-[#E66A4E] transition hover:bg-[#F9DDD3] dark:bg-white dark:hover:bg-gray-200'
             >
               + Add New Subtask
             </button>
@@ -244,7 +244,7 @@ export default function EditTaskModal({
         <button
           type='submit'
           disabled={updateTaskMutation.isPending}
-          className='w-full rounded-full bg-[#635FC7] px-4 py-3 text-sm font-bold text-white transition hover:bg-[#5046A8] disabled:cursor-not-allowed disabled:opacity-60'
+          className='w-full rounded-full bg-[#E66A4E] px-4 py-3 text-sm font-bold text-white transition hover:bg-[#B84627] disabled:cursor-not-allowed disabled:opacity-60'
         >
           {updateTaskMutation.isPending ? "Saving..." : "Save Changes"}
         </button>

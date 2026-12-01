@@ -123,7 +123,7 @@ export default function TaskDetailsModal({ task, board }: TaskDetailsModalProps)
                 <span
                   className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-sm border ${
                     isCompleted
-                      ? "border-[#635FC7] bg-[#635FC7]"
+                      ? "border-[#E66A4E] bg-[#E66A4E]"
                       : "border-gray-300 bg-white dark:border-gray-600 dark:bg-[#2B2C37]"
                   }`}
                 >
@@ -181,7 +181,7 @@ export default function TaskDetailsModal({ task, board }: TaskDetailsModalProps)
                 }}
                 className={`block w-full px-4 py-3 text-left text-sm transition hover:bg-gray-100 dark:hover:bg-[#20212C] ${
                   column.id === columnId
-                    ? "font-semibold text-[#635FC7]"
+                    ? "font-semibold text-[#E66A4E]"
                     : "text-[#20212C] dark:text-white"
                 }`}
               >
