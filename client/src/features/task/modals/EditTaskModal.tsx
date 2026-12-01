@@ -13,7 +13,7 @@ export default function EditTaskModal({
   const [subTasks, setSubtasks] = useState<SubtaskInput[]>(task.subtasks);
   const [titleError, setTitleError] = useState("");
   const [subtaskErrors, setSubtaskErrors] = useState<string[]>([]);
-  const updateTaskMutation = useUpdateTask();
+  const updateTaskMutation = useUpdateTask(boardId);
   const { setActiveModal } = useModalContext();
 
   const [isAddingSubtask, setIsAddingSubtask] = useState(false);
@@ -79,7 +79,6 @@ export default function EditTaskModal({
     updateTaskMutation.mutate(
       {
         taskId: task.id,
-        boardId,
         data: {
           title: title.trim(),
           description: description.trim() || null,

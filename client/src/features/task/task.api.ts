@@ -1,5 +1,10 @@
 import apiClient from "../../api/clientApi";
-import type { CreatedTask, CreateTaskVariables, UpdateTaskVariables } from "./task.types";
+import type {
+  CreatedTask,
+  CreateTaskVariables,
+  UpdateTaskVariables,
+  updateTaskStatusVariables,
+} from "./task.types";
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null;
@@ -43,6 +48,10 @@ export const updateTask = ({ taskId, data }: UpdateTaskVariables) => {
     method: "PATCH",
     body: data,
   });
+};
+
+export const updateTaskStatus = (data: updateTaskStatusVariables) => {
+  return apiClient("tasks/status", decodeCreatedTask, { method: "PATCH", body: data });
 };
 
 export const deleteTask = (taskId: string) => {

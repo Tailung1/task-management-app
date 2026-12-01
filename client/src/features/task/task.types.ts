@@ -37,7 +37,6 @@ type UpdateTaskInput = {
 
 type UpdateTaskVariables = {
   taskId: string;
-  boardId: string;
   data: UpdateTaskInput;
 };
 
@@ -46,6 +45,10 @@ type CreateTaskVariables = {
   data: CreateTaskInput;
 };
 
+type updateTaskStatusVariables = {
+  taskId: string;
+  columnId: string;
+};
 type CreatedTask = {
   id: string;
   columnId: string;
@@ -78,6 +81,7 @@ export type {
   CreateTaskVariables,
   CreatedTask,
   UpdateTaskInput,
+  updateTaskStatusVariables,
   UpdateTaskVariables,
   CreateTaskModalProps,
   TaskDetailsModalProps,

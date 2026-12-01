@@ -7,7 +7,7 @@ import { useUpdateTask } from "../task.queries";
 export default function TaskDetailsModal({ task, board }: TaskDetailsModalProps) {
   const { setActiveModal } = useModalContext();
   const [subtasks, setSubtasks] = useState(task.subtasks);
-  const updateTaskMutation = useUpdateTask();
+  const updateTaskMutation = useUpdateTask(board.id);
   const [columnId, setColumnId] = useState(task.columnId);
   const [showStatusMenu, setShowStatusMenu] = useState(false);
   const [showTaskMenu, setShowTaskMenu] = useState(false);
@@ -25,7 +25,6 @@ export default function TaskDetailsModal({ task, board }: TaskDetailsModalProps)
     updateTaskMutation.mutate(
       {
         taskId: task.id,
-        boardId: board.id,
         data: {
           title: task.title,
           description: task.description ?? null,
