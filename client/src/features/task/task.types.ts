@@ -45,7 +45,7 @@ type CreateTaskVariables = {
   data: CreateTaskInput;
 };
 
-type updateTaskStatusVariables = {
+type UpdateTaskStatusVariables = {
   taskId: string;
   columnId: string;
 };
@@ -81,7 +81,7 @@ export type {
   CreateTaskVariables,
   CreatedTask,
   UpdateTaskInput,
-  updateTaskStatusVariables,
+  UpdateTaskStatusVariables,
   UpdateTaskVariables,
   CreateTaskModalProps,
   TaskDetailsModalProps,

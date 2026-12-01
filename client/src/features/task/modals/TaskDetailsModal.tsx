@@ -2,12 +2,13 @@ import { useState } from "react";
 import { Check, ChevronDown, EllipsisVertical, X } from "lucide-react";
 import { useModalContext } from "../../../contexts/ModalContext";
 import type { TaskDetailsModalProps } from "../task.types";
-import { useUpdateTask } from "../task.queries";
+import { useUpdateTask, useUpdateTaskStatus } from "../task.queries";
 
 export default function TaskDetailsModal({ task, board }: TaskDetailsModalProps) {
   const { setActiveModal } = useModalContext();
   const [subtasks, setSubtasks] = useState(task.subtasks);
   const updateTaskMutation = useUpdateTask(board.id);
+  const updateTaskStatusMutation = useUpdateTaskStatus(board.id);
   const [columnId, setColumnId] = useState(task.columnId);
   const [showStatusMenu, setShowStatusMenu] = useState(false);
   const [showTaskMenu, setShowTaskMenu] = useState(false);
@@ -32,7 +33,18 @@ export default function TaskDetailsModal({ task, board }: TaskDetailsModalProps)
         },
       },
       {
-        onSuccess: () => setSubtasks(updatedSubtasks),
+        onSuccess: () => {
+          (setSubtasks(updatedSubtasks), setShowStatusMenu(false));
+        },
+      },
+    );
+  };
+
+  const handleTaskStatusUpdate = (columnId: string) => {
+    updateTaskStatusMutation.mutate(
+      { taskId: task.id, columnId },
+      {
+        onSuccess: () => setColumnId(columnId),
       },
     );
   };
@@ -174,10 +186,7 @@ export default function TaskDetailsModal({ task, board }: TaskDetailsModalProps)
               <button
                 key={column.id}
                 type='button'
-                onClick={() => {
-                  setColumnId(column.id);
-                  setShowStatusMenu(false);
-                }}
+                onClick={() => handleTaskStatusUpdate(column.id)}
                 className={`block w-full px-4 py-3 text-left text-sm transition hover:bg-gray-100 dark:hover:bg-[#20212C] ${
                   column.id === columnId
                     ? "font-semibold text-[#E66A4E]"

@@ -3,7 +3,7 @@ import type {
   CreatedTask,
   CreateTaskVariables,
   UpdateTaskVariables,
-  updateTaskStatusVariables,
+  UpdateTaskStatusVariables,
 } from "./task.types";
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -50,7 +50,7 @@ export const updateTask = ({ taskId, data }: UpdateTaskVariables) => {
   });
 };
 
-export const updateTaskStatus = (data: updateTaskStatusVariables) => {
+export const updateTaskStatus = (data: UpdateTaskStatusVariables) => {
   return apiClient("tasks/status", decodeCreatedTask, { method: "PATCH", body: data });
 };
 
