@@ -31,7 +31,7 @@ export const useModalContext = () => {
   const context = useContext(ModalContext);
 
   if (!context) {
-    throw new Error("useModalContext must be used inside ThemeProvider");
+    throw new Error("useModalContext must be used inside ModalProvider");
   }
 
   return context;
