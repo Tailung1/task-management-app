@@ -90,8 +90,10 @@ const server = app.listen(config.port, () => {
 });
 
 let isShuttingDown = false;
+
 function shutdown(signal: string) {
   if (isShuttingDown) return;
+
   isShuttingDown = true;
   console.info(`${signal} received; shutting down.`);
   server.close((error) => {
