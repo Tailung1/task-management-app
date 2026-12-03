@@ -79,7 +79,7 @@ export const createLoginController =
   };
 
 export const createForgotPasswordController =
-  (appUrl: AppConfig["appUrl"], emailService: PasswordResetEmailService, emailEnabled: boolean) =>
+  (appUrl: AppConfig["appUrl"], emailService: PasswordResetEmailService, smtpConfigured: boolean) =>
   async (req: Request, res: Response) => {
     const validation = validateForgotPasswordInput(req.body);
 
@@ -88,8 +88,10 @@ export const createForgotPasswordController =
       return;
     }
 
-    if (!emailEnabled) {
-      res.status(503).json({ message: "Password reset email is not configured." });
+    if (!smtpConfigured) {
+      res.status(503).json({
+        message: "Password reset is currently unavailable.",
+      });
       return;
     }
 
