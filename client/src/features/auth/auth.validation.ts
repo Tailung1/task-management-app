@@ -9,7 +9,7 @@ export function getNameError(name: string): string | undefined {
   const normalizedName = name.trim();
 
   if (!normalizedName) return "Please enter your name.";
-  if (normalizedName.length > NAME_MAX_LENGTH) {
+  if (Array.from(normalizedName).length > NAME_MAX_LENGTH) {
     return `Name must be ${NAME_MAX_LENGTH} characters or fewer.`;
   }
 }

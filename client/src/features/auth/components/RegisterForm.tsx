@@ -77,7 +77,6 @@ export default function RegisterForm({
         type='text'
         placeholder='John Doe'
         autoComplete='name'
-        maxLength={100}
         value={name}
         error={errors.name}
         icon={UserRound}
