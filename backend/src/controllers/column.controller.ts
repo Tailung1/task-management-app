@@ -1,6 +1,6 @@
 import type { Request, Response } from "express";
 import { addColumn } from "../services/column.service.js";
-import { isRequestBody, isUuid } from "../utils/request.validation.js";
+import { isNonNegativeInt32, isRequestBody, isUuid } from "../utils/request.validation.js";
 
 export const createColumnController = async (req: Request, res: Response) => {
   try {
@@ -21,7 +21,7 @@ export const createColumnController = async (req: Request, res: Response) => {
       res.status(400).json({ message: "Column name must be between 1 and 255 characters" });
       return;
     }
-    if (typeof position !== "number" || !Number.isInteger(position) || position < 0) {
+    if (!isNonNegativeInt32(position)) {
       res.status(400).json({ message: "Column position must be a non-negative integer" });
       return;
     }

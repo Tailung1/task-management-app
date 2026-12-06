@@ -5,7 +5,7 @@ import {
   removeTask,
   moveTaskToColumn,
 } from "../services/task.service.js";
-import { isRequestBody, isUuid } from "../utils/request.validation.js";
+import { isNonNegativeInt32, isRequestBody, isUuid } from "../utils/request.validation.js";
 
 export const createTaskController = async (req: Request, res: Response) => {
   try {
@@ -34,7 +34,7 @@ export const createTaskController = async (req: Request, res: Response) => {
       res.status(400).json({ message: "Task description must be 10,000 characters or fewer" });
       return;
     }
-    if (typeof position !== "number" || !Number.isInteger(position) || position < 0) {
+    if (!isNonNegativeInt32(position)) {
       res.status(400).json({ message: "Task position must be a non-negative integer" });
       return;
     }

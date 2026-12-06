@@ -1,6 +1,10 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { isRequestBody, isUuid } from "../src/utils/request.validation.js";
+import {
+  isNonNegativeInt32,
+  isRequestBody,
+  isUuid,
+} from "../src/utils/request.validation.js";
 
 test("UUID validation accepts canonical UUIDs and rejects malformed IDs", () => {
   assert.equal(isUuid("550e8400-e29b-41d4-a716-446655440000"), true);
@@ -21,4 +25,12 @@ test("request body validation accepts plain object payloads only", () => {
   assert.equal(isRequestBody("board"), false);
   assert.equal(isRequestBody(new Date()), false);
   assert.equal(isRequestBody(Object.create(null)), true);
+});
+
+test("position validation accepts only non-negative 32-bit integers", () => {
+  assert.equal(isNonNegativeInt32(0), true);
+  assert.equal(isNonNegativeInt32(2_147_483_647), true);
+  assert.equal(isNonNegativeInt32(-1), false);
+  assert.equal(isNonNegativeInt32(1.5), false);
+  assert.equal(isNonNegativeInt32(2_147_483_648), false);
 });
