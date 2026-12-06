@@ -11,6 +11,7 @@ export default function BoardItem({ board }: { board: BoardSummary }) {
   return (
     <Link
       to={slug}
+      aria-current={isActive ? "page" : undefined}
       className={`flex w-67 md:w-55 items-center gap-2 rounded-r-3xl py-2.5 pl-8 ${
         isActive ? "bg-[#D95D39]" : "hover:bg-[#FCEDE7]"
       }`}
