@@ -6,7 +6,7 @@ import { useLocation } from "react-router-dom";
 export default function BoardItem({ board }: { board: BoardSummary }) {
   const { pathname } = useLocation();
   const isActive = pathname.split("/")[2] === board.id;
-  const slug = `/board/${board.id}/${board.name.replaceAll(" ", "-")}`;
+  const slug = `/board/${board.id}/${encodeURIComponent(board.name.replaceAll(" ", "-"))}`;
 
   return (
     <Link
