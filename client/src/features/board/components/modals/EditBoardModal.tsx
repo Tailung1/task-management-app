@@ -83,6 +83,7 @@ export default function EditBoardModal({ board }: { board: Board }) {
           id='board-name'
           type='text'
           value={boardName}
+          maxLength={255}
           onChange={(e) => setBoardName(e.target.value)}
           className='h-11 w-full rounded-md border border-[#D9D9D9] bg-transparent px-4 text-sm text-[#20212C] outline-none transition focus:border-[#E66A4E] focus:ring-1 focus:ring-[#E66A4E] dark:border-[#4B4C5C] dark:text-white'
         />
@@ -105,6 +106,7 @@ export default function EditBoardModal({ board }: { board: Board }) {
               <input
                 type='text'
                 value={column.name}
+                maxLength={255}
                 onChange={(e) => updateColumnName(column.id, e.target.value)}
                 disabled={columnsMarkedForDeletion.has(column.id)}
                 className={`h-11 flex-1 rounded-md border border-[#D9D9D9] bg-transparent px-4 text-sm text-[#20212C] outline-none transition focus:border-[#E66A4E] focus:ring-1 focus:ring-[#E66A4E] dark:border-[#4B4C5C] dark:text-white ${

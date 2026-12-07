@@ -72,6 +72,7 @@ export default function CreateBoardModal() {
           <input
             id='new-board-name'
             value={boardName}
+            maxLength={255}
             onChange={(e) => setBoardName(e.target.value)}
             placeholder='e.g. Website Redesign'
             className='
@@ -126,6 +127,7 @@ export default function CreateBoardModal() {
 
                 <input
                   value={column}
+                  maxLength={255}
                   onChange={(e) => updateColumn(index, e.target.value)}
                   placeholder={`Column ${index + 1}`}
                   className='
