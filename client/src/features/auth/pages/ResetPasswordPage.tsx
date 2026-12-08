@@ -60,13 +60,23 @@ export default function ResetPasswordPage() {
           >
             Back to sign in
           </Link>
-        ) : (
+        ) : !token || submitError ? (
           <Link
             to='/auth/forgot-password'
             className='font-semibold text-[#D95D39] transition hover:text-[#B84627] dark:text-[#F39A7E]'
           >
             Request a new reset link
           </Link>
+        ) : (
+          <span>
+            Remembered your password?{" "}
+            <Link
+              to='/auth/login'
+              className='font-semibold text-[#D95D39] transition hover:text-[#B84627] dark:text-[#F39A7E]'
+            >
+              Sign in
+            </Link>
+          </span>
         )
       }
     >
