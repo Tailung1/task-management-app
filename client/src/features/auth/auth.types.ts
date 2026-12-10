@@ -24,6 +24,6 @@ export interface RegisterResponse {
   user: User;
 }
 
-export interface PasswordResetConfirmation {
+export interface MessageResponse {
   message: string;
 }

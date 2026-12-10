@@ -1,7 +1,7 @@
 import type {
   LoginCredentials,
   LoginResponse,
-  PasswordResetConfirmation,
+  MessageResponse,
   RegisterCredentials,
   RegisterResponse,
   User,
@@ -48,14 +48,14 @@ function decodeRegisterResponse(value: unknown): RegisterResponse {
   return { user: decodeUser(value.user) };
 }
 
-function decodePasswordResetConfirmation(value: unknown): PasswordResetConfirmation {
+function decodeMessageResponse(value: unknown): MessageResponse {
   if (
     typeof value !== "object" ||
     value === null ||
     !("message" in value) ||
     typeof value.message !== "string"
   ) {
-    throw new Error("Invalid password reset response");
+    throw new Error("Invalid message response");
   }
 
   return { message: value.message };
@@ -65,8 +65,8 @@ export function login(credentials: LoginCredentials): Promise<LoginResponse> {
   return apiClient("auth/login", decodeLoginResponse, { method: "POST", body: credentials });
 }
 
-export function logout(token: string): Promise<PasswordResetConfirmation> {
-  return apiClient("auth/logout", decodePasswordResetConfirmation, {
+export function logout(token: string): Promise<MessageResponse> {
+  return apiClient("auth/logout", decodeMessageResponse, {
     method: "POST",
     headers: { Authorization: `Bearer ${token}` },
   });
@@ -79,8 +79,8 @@ export function register(credentials: RegisterCredentials): Promise<RegisterResp
   });
 }
 
-export function requestPasswordReset(email: string): Promise<PasswordResetConfirmation> {
-  return apiClient("auth/forgot-password", decodePasswordResetConfirmation, {
+export function requestPasswordReset(email: string): Promise<MessageResponse> {
+  return apiClient("auth/forgot-password", decodeMessageResponse, {
     method: "POST",
     body: { email },
   });
@@ -89,8 +89,8 @@ export function requestPasswordReset(email: string): Promise<PasswordResetConfir
 export function resetPassword(
   token: string,
   password: string,
-): Promise<PasswordResetConfirmation> {
-  return apiClient("auth/reset-password", decodePasswordResetConfirmation, {
+): Promise<MessageResponse> {
+  return apiClient("auth/reset-password", decodeMessageResponse, {
     method: "POST",
     body: { token, password },
   });
