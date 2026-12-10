@@ -13,7 +13,6 @@ function decodeUser(value: unknown): User {
     typeof value !== "object" ||
     value === null ||
     !("id" in value) ||
-    // in - JavaScript operator; checks whether a property exists on an object at runtime
     typeof value.id !== "string" ||
     !("name" in value) ||
     typeof value.name !== "string" ||
@@ -90,4 +89,3 @@ export function resetPassword(
   });
 }
 
-// export async function logout(): Promise<void> {}

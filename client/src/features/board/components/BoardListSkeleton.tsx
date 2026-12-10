@@ -4,7 +4,6 @@ interface BoardListSkeletonProps {
 
 export default function BoardListSkeleton({ isFetching }: BoardListSkeletonProps) {
   return (
-    // aria-busy tells screen readers this region is still loading or updating.
     <div aria-label='Loading boards' aria-busy={isFetching}>
       <p className='pb-4 text-xs font-bold tracking-wide text-[#828FA3]'>ALL BOARDS</p>
 

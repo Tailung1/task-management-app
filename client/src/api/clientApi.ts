@@ -34,18 +34,10 @@ function getApiBaseUrl(): URL {
   if (
     (url.protocol !== "http:" && url.protocol !== "https:") ||
     (!import.meta.env.DEV && url.protocol !== "https:") ||
-    // Custom Vite environment variables exposed to frontend code must start with VITE_.
-    // Example: VITE_API_URL
-    // DEV is a built-in Vite variable, so it doesn't need the VITE_ prefix.
     url.username ||
     url.password ||
     url.search ||
     url.hash
-    // username/password: https://user:pass@example.com
-    // Credentials in URLs are discouraged; use authentication headers instead.
-    // search: https://example.com/api?page=2 (starts with ?)
-    // hash: https://example.com/docs#installation (starts with #)
-    // These URL properties return non-empty strings when present.
   ) {
     throw new Error(
       "VITE_API_URL must be an absolute HTTP(S) URL without credentials, query, or fragment.",
@@ -79,9 +71,8 @@ const apiClient = async <T>(
   const url = new URL(path.replace(/^\/+/, ""), getApiBaseUrl());
   const headers = new Headers(options.headers);
   const isAuthEndpoint = /^auth(?:\/|$)/.test(path.replace(/^\/+/, ""));
-  const sessionToken = !isAuthEndpoint && !headers.has("Authorization")
-    ? localStorage.getItem("token")
-    : null;
+  const sessionToken =
+    !isAuthEndpoint && !headers.has("Authorization") ? localStorage.getItem("token") : null;
 
   headers.set("Accept", headers.get("Accept") ?? "application/json");
 
