@@ -95,3 +95,10 @@ export const findAuthTokenVersion = async (userId: string): Promise<number | nul
   );
   return result.rows[0]?.auth_token_version ?? null;
 };
+
+export const revokeAuthTokens = async (userId: string): Promise<void> => {
+  await pool.query(
+    "UPDATE users SET auth_token_version = auth_token_version + 1 WHERE id = $1",
+    [userId],
+  );
+};

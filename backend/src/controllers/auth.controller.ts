@@ -8,6 +8,7 @@ import {
 } from "../utils/auth.validation.js";
 import type { AppConfig } from "../config.js";
 import { requestPasswordReset, resetPassword } from "../services/password-reset.service.js";
+import { revokeAuthTokens } from "../db/queries/auth.query.js";
 
 interface PasswordResetEmailService {
   sendPasswordResetEmail(email: string, resetUrl: string): Promise<void>;
@@ -127,4 +128,9 @@ export const resetPasswordController = async (req: Request, res: Response) => {
     console.error("Password reset failed", error);
     res.status(500).json({ message: "Unable to reset the password." });
   }
+};
+
+export const logoutController = async (req: Request, res: Response) => {
+  await revokeAuthTokens(req.user.id);
+  res.status(200).json({ message: "Logged out successfully." });
 };

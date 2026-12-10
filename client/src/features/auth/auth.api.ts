@@ -65,6 +65,13 @@ export function login(credentials: LoginCredentials): Promise<LoginResponse> {
   return apiClient("auth/login", decodeLoginResponse, { method: "POST", body: credentials });
 }
 
+export function logout(token: string): Promise<PasswordResetConfirmation> {
+  return apiClient("auth/logout", decodePasswordResetConfirmation, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${token}` },
+  });
+}
+
 export function register(credentials: RegisterCredentials): Promise<RegisterResponse> {
   return apiClient("auth/register", decodeRegisterResponse, {
     method: "POST",

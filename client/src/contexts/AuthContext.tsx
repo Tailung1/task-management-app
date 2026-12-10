@@ -1,10 +1,19 @@
-import { createContext, useContext, type ReactNode, type SetStateAction, useEffect, useState } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  type ReactNode,
+  type SetStateAction,
+  useEffect,
+  useState,
+} from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { AUTH_SESSION_EXPIRED_EVENT } from "../api/clientApi";
 
 interface AuthContextType {
   isAuthenticated: boolean;
   setIsAuthenticated: React.Dispatch<SetStateAction<boolean>>;
+  clearSession: () => void;
   sessionExpired: boolean;
   setSessionExpired: React.Dispatch<SetStateAction<boolean>>;
 }
@@ -15,24 +24,33 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const queryClient = useQueryClient();
   const [isAuthenticated, setIsAuthenticated] = useState(() => !!localStorage.getItem("token"));
   const [sessionExpired, setSessionExpired] = useState(false);
+  const clearSession = useCallback(() => {
+    localStorage.removeItem("token");
+    queryClient.clear();
+    setIsAuthenticated(false);
+  }, [queryClient]);
 
   useEffect(() => {
     function handleSessionExpired() {
       if (!localStorage.getItem("token")) return;
 
-      localStorage.removeItem("token");
-      queryClient.clear();
-      setIsAuthenticated(false);
+      clearSession();
       setSessionExpired(true);
     }
 
     window.addEventListener(AUTH_SESSION_EXPIRED_EVENT, handleSessionExpired);
     return () => window.removeEventListener(AUTH_SESSION_EXPIRED_EVENT, handleSessionExpired);
-  }, [queryClient]);
+  }, [clearSession]);
 
   return (
     <AuthContext.Provider
-      value={{ isAuthenticated, setIsAuthenticated, sessionExpired, setSessionExpired }}
+      value={{
+        isAuthenticated,
+        setIsAuthenticated,
+        clearSession,
+        sessionExpired,
+        setSessionExpired,
+      }}
     >
       {children}
     </AuthContext.Provider>

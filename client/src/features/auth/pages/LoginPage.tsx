@@ -50,6 +50,11 @@ export default function LoginPage() {
     location.state !== null &&
     "sessionExpired" in location.state &&
     location.state.sessionExpired === true;
+  const logoutFailed =
+    typeof location.state === "object" &&
+    location.state !== null &&
+    "logoutFailed" in location.state &&
+    location.state.logoutFailed === true;
 
   async function handleLogin(credentials: LoginCredentials) {
     if (isSubmittingRef.current) return;
@@ -89,6 +94,12 @@ export default function LoginPage() {
           ? { message: submitError, type: "error" }
           : sessionExpired
             ? { message: "Your session expired. Please sign in again.", type: "info" }
+            : logoutFailed
+              ? {
+                  message:
+                    "You are signed out on this device, but the server could not confirm the logout. If this is a shared device, sign in again when connected and log out once more.",
+                  type: "info",
+                }
             : null
       }
       footer={
