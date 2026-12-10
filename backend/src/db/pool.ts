@@ -8,5 +8,7 @@ if (!connectionString) {
 
 const pool = new Pool({
   connectionString,
+  ssl: process.env.DB_SSL === "true" ? { rejectUnauthorized: false } : false,
 });
+
 export default pool;
