@@ -27,7 +27,9 @@ export default function BoardView({ columns, onSelectTask }: BoardViewProps) {
 
   return (
     <div
-      className={`flex gap-6 p-6 transition-transform duration-1000 ease ${showSidebar ? "translate-x-65" : "translate-x-0"} `}
+      className={`flex gap-6 p-6 md:transition-transform md:duration-1000 md:ease-in-out ${
+        showSidebar ? "md:translate-x-65" : "md:translate-x-0"
+      }`}
     >
       {columns.map((column) => (
         <section key={column.id} className='flex h-full w-70 flex-col'>
