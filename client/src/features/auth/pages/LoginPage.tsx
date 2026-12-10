@@ -44,7 +44,7 @@ export default function LoginPage() {
     "email" in location.state &&
     typeof location.state.email === "string"
       ? location.state.email
-      : "";
+      : "demo@task-management-app.com";
   const sessionExpired =
     typeof location.state === "object" &&
     location.state !== null &&

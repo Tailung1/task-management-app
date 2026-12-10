@@ -25,7 +25,7 @@ export default function LoginForm({
   onForgotPassword,
 }: LoginFormProps) {
   const [email, setEmail] = useState(initialEmail);
-  const [password, setPassword] = useState("");
+  const [password, setPassword] = useState("bBtDksVt9P6a3xa");
   const [showPassword, setShowPassword] = useState(false);
   const [errors, setErrors] = useState<FormErrors>({});
 
