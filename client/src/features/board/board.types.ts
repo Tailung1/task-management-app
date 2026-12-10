@@ -9,7 +9,6 @@ interface Board extends BoardSummary {
   columns: BoardColumn[];
 }
 
-// intersection type                        intersection operator
 type CreateBoardInput = Pick<BoardSummary, "name"> & { columns?: string[] };
 type UpdateBoardInput = {
   id: string;
