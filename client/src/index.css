@@ -11,6 +11,32 @@ body {
   font-family: Arial, sans-serif;
 }
 
+.auth-input:autofill,
+.auth-input:autofill:hover,
+.auth-input:autofill:focus,
+.auth-input:-webkit-autofill,
+.auth-input:-webkit-autofill:hover,
+.auth-input:-webkit-autofill:focus,
+.auth-input:-webkit-autofill:active {
+  background-color: #fff !important;
+  color: #2b2c37 !important;
+  -webkit-box-shadow: 0 0 0 1000px #fff inset !important;
+  -webkit-text-fill-color: #2b2c37 !important;
+}
+
+.dark .auth-input:autofill,
+.dark .auth-input:autofill:hover,
+.dark .auth-input:autofill:focus,
+.dark .auth-input:-webkit-autofill,
+.dark .auth-input:-webkit-autofill:hover,
+.dark .auth-input:-webkit-autofill:focus,
+.dark .auth-input:-webkit-autofill:active {
+  background-color: #2b2c37 !important;
+  color: #fff !important;
+  -webkit-box-shadow: 0 0 0 1000px #2b2c37 inset !important;
+  -webkit-text-fill-color: #fff !important;
+}
+
 @theme {
   --animate-bg-out: bg-out 1s ease forwards;
 

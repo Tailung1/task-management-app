@@ -62,7 +62,7 @@ export default function FormField({
           onChange={(e) => onChange(e.target.value)}
           aria-invalid={!!error}
           aria-describedby={error ? errorId : hint ? hintId : undefined}
-          className={`h-12 w-full rounded-xl border bg-white pl-11 ${
+          className={`auth-input h-12 w-full rounded-xl border bg-white pl-11 ${
             rightElement ? "pr-12" : "pr-4"
           } text-sm text-[#2b2c37] outline-none transition placeholder:text-[#828fa3] dark:bg-[#2b2c37] dark:text-white ${
             error
