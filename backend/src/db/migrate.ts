@@ -4,21 +4,10 @@ import { fileURLToPath } from "node:url";
 import pool from "./pool.js";
 
 const __filename = fileURLToPath(import.meta.url);
-// file:///Users/user/Desktop/task-management-app/backend/src/db/migrate.ts
-// → /Users/user/Desktop/task-management-app/backend/src/db/migrate.ts
 
 const __dirname = path.dirname(__filename);
-// /Users/user/Desktop/task-management-app/backend/src/db/migrate.ts
-// → /Users/user/Desktop/task-management-app/backend/src/db
 
 const migrationsDir = path.join(__dirname, "migrations");
-// /Users/user/Desktop/task-management-app/backend/src/db + migrations
-// → /Users/user/Desktop/task-management-app/backend/src/db/migrations
-
-// !!!!! Reason for using path.join !!!!!!!!
-
-// path.join() safely builds file paths and uses the correct path separator
-// for each operating system (/ on macOS/Linux, \ on Windows).
 
 async function migrate() {
   const client = await pool.connect();
