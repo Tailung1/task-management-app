@@ -7,8 +7,13 @@ button:not(:disabled) {
 
 body {
   min-height: 100vh;
+  background-color: #f2f2f3;
   line-height: 1.5;
   font-family: Arial, sans-serif;
+}
+
+.dark body {
+  background-color: #20212c;
 }
 
 .auth-input:autofill,
