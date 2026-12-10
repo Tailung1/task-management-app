@@ -1,25 +1,119 @@
 # Task Management App
 
+A personal project for organizing work and tracking tasks.
 
-## Local development
+The app is hosted on Render's free plan, so the first response after a period of inactivity may take longer.
 
-1. Create a PostgreSQL database.
-2. Copy `backend/.env.example` to `backend/.env`. Set `DATABASE_URL`, replace `JWT_SECRET` with a unique random secret (generate one with `openssl rand -base64 32`), and set `APP_URL` to the client origin. Configure `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, and `SMTP_FROM` to enable password reset emails. For Gmail, use `smtp.gmail.com`, port `465`, and a Google App Password (with 2-Step Verification enabled), not your normal Gmail password.
-3. Run `cd backend && npm run migrate && npm run dev`.
-4. Copy `client/.env.example` to `client/.env.local`, then run `cd client && npm run dev` in a second terminal.
+## What you can do
 
-## Production deployment
+- Create, edit, and delete boards, columns, and tasks.
+- Add task descriptions and subtasks, then mark subtasks complete.
+- Sign up, sign in, and reset a password by email.
+- Switch between light and dark themes.
 
+## How it works
 
-- Configure `NODE_ENV=production`, `DATABASE_URL`, `JWT_SECRET`, `CLIENT_ORIGINS`, `APP_URL`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM`, `PORT`, and `TRUST_PROXY` for the backend. `CLIENT_ORIGINS` must be a comma-separated list of HTTPS origins without paths or trailing slashes. `APP_URL` must be the HTTPS origin of the client. Set `TRUST_PROXY` to the actual number of trusted reverse-proxy hops, or `0` when directly exposed.
-- Set `VITE_API_URL` to the deployed API base URL when building the client.
-- Build the backend with `cd backend && npm run build`; run it with `npm start`. Run `npm run migrate` as a release step before deploying application code.
-- The API applies security headers, limits JSON bodies to 64 KB, restricts browser origins, and limits authentication requests. Its rate-limit store is in-memory; configure a shared store before running multiple API instances.
-- Terminate TLS at a trusted HTTPS proxy, enable HSTS and a suitable Content Security Policy for the client hosting, and use automated database backups and monitoring.
-- Authentication tokens are stored in browser local storage. For higher security requirements, use a short-lived access token with a secure HttpOnly refresh/session cookie and CSRF protection.
-- Password recovery sends a single-use link that expires after 30 minutes. Only a SHA-256 hash of the random reset token is stored; requests are rate-limited, and responses do not disclose whether an account exists. Password reset invalidates existing login tokens, so users must sign in again. Migration `011` also invalidates tokens issued before this version, requiring users to sign in once after deployment. Apply migrations `010` and `011` with `npm run migrate` before deploying the updated API.
-- SMTP delivery is started by the API process after the reset request is accepted. Delivery failures are logged and the unusable token is removed; use a durable job queue/outbox if you need delivery to survive process restarts or support higher-volume deployments.
-- Migration `008` will stop if existing accounts contain email addresses that differ only by letter case. Resolve those duplicate accounts before running that migration.
+After you sign in, the website sends your changes to the backend. The backend saves your boards and tasks in PostgreSQL, so they are still there when you return.
 
+After a change succeeds, TanStack Query reloads the affected data from the server. This keeps the page up to date, but an update can take a moment to appear.
 
-Run the backend auth validation tests with `cd backend && npm test`.
+## Tools used
+
+- Website: React, TypeScript, Vite, Tailwind CSS, and TanStack Query
+- Backend: Node.js, Express, and TypeScript
+- Data storage: PostgreSQL
+
+## Run it on your computer
+
+You need Node.js (which includes npm) and PostgreSQL. PostgreSQL is where the app saves its data, so make sure it is running before you start.
+
+- [Install Node.js](https://nodejs.org/)
+- [Install PostgreSQL](https://www.postgresql.org/download/)
+
+### 1. Create the database
+
+Create an empty PostgreSQL database named `task_management`. If you use [pgAdmin](https://www.pgadmin.org/download/), its desktop app for managing PostgreSQL, right-click **Databases**, choose **Create > Database**, enter `task_management`, and save.
+
+You can also do this in a terminal if PostgreSQL's command-line tools are installed and its server is running:
+
+```sh
+createdb task_management
+```
+
+`createdb` is a PostgreSQL command that makes a database. `task_management` is the name of the database. The next step, `npm run migrate`, creates the tables inside it.
+
+### 2. Set up and start the backend
+
+In a terminal opened in the project folder, run:
+
+```sh
+cd backend
+npm install
+cp .env.example .env
+```
+
+`cd backend` moves into the backend folder. `npm install` downloads the packages the backend needs. The last command copies the example settings file; edit the new `backend/.env` file with your own settings.
+
+Open `backend/.env` and update `DATABASE_URL` with your PostgreSQL username and password. For example:
+
+```text
+DATABASE_URL=postgresql://postgres:YOUR_PASSWORD@localhost:5432/task_management
+```
+
+Replace `YOUR_PASSWORD` with the password you use for PostgreSQL. If your PostgreSQL username is not `postgres`, replace that too.
+
+Create a secret key for signing users in by running this command:
+
+```sh
+openssl rand -base64 32
+```
+
+Copy the result into `JWT_SECRET` in `backend/.env`.
+
+Password reset emails are optional for local use. To enable them, fill in `SMTP_HOST`, `SMTP_USER`, `SMTP_PASSWORD`, and `SMTP_FROM` in `backend/.env`. The example sets `SMTP_PORT` to `465`. For Gmail, use a Google App Password, not your regular Gmail password.
+
+Then create the app's tables and start the backend:
+
+```sh
+npm run migrate
+npm run dev
+```
+
+Leave this terminal open while using the app.
+
+### 3. Start the website
+
+Open a second terminal in the project folder and run:
+
+```sh
+cd client
+npm install
+cp .env.example .env.local
+npm run dev
+```
+
+`npm install` downloads the packages the website needs. Open the local address printed in the terminal.
+
+## Check the project
+
+Run the backend tests:
+
+```sh
+cd backend
+npm test
+```
+
+Check and build the website:
+
+```sh
+cd client
+npm run lint
+npm run build
+```
+
+Build the backend:
+
+```sh
+cd backend
+npm run build
+```
