@@ -85,7 +85,7 @@ export default function MobileHeader() {
           {" "}
           <button
             type='button'
-            className='cursor-pointer'
+            className='flex h-10 w-10 cursor-pointer items-center justify-center rounded-full text-[#828FA3] transition-colors hover:bg-[#F4F7FD] hover:text-[#D95D39] dark:hover:bg-[#20212C] dark:hover:text-[#F39A7E]'
             aria-label='More options'
             onClick={() => setIsMenuOpen((prev) => !prev)}
           >
@@ -93,7 +93,6 @@ export default function MobileHeader() {
             <EllipsisVertical
               size={30}
               strokeWidth={2}
-              className='text-[#828FA3]'
               aria-hidden='true'
             />{" "}
           </button>{" "}
