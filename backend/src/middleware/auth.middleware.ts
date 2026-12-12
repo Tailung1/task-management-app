@@ -5,19 +5,11 @@ import { isUuid } from "../utils/request.validation.js";
 import { findAuthTokenVersion } from "../db/queries/auth.query.js";
 import { readAuthCookie } from "../utils/auth-cookie.js";
 
-function readBearerToken(authorization: string | undefined): string | null {
-  if (!authorization) return null;
-
-  const [scheme, token, extra] = authorization.split(" ");
-  return scheme === "Bearer" && token && !extra ? token : null;
-}
-
 export const createAuthenticate = (jwtSecret: AppConfig["jwtSecret"]) =>
   async (req: Request, res: Response, next: NextFunction) => {
     let decoded: string | jwt.JwtPayload;
     try {
-      const token =
-        readAuthCookie(req.headers.cookie) ?? readBearerToken(req.headers.authorization);
+      const token = readAuthCookie(req.headers.cookie);
       if (!token) {
         res.status(401).json({
           message: "Authentication required",

@@ -69,7 +69,7 @@ export const createLoginController =
         config.jwtSecret,
       );
       res.cookie(AUTH_COOKIE_NAME, result.token, getAuthCookieOptions(config.isProduction));
-      res.status(200).json(result);
+      res.status(200).json({ user: result.user });
     } catch (error) {
       if (error instanceof Error && error.message === "Invalid credentials") {
         res.status(401).json({
