@@ -65,8 +65,7 @@ export default function LoginPage() {
     setCredentialsError(null);
 
     try {
-      const data = await login(credentials);
-      localStorage.setItem("token", data.token);
+      await login(credentials);
       setIsAuthenticated(true);
       setSessionExpired(false);
       navigate(getReturnPath(location.state), { replace: true });

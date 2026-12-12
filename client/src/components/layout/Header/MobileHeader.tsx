@@ -31,11 +31,10 @@ export default function MobileHeader() {
 
     isLoggingOutRef.current = true;
     setIsLoggingOut(true);
-    const token = localStorage.getItem("token");
     let logoutFailed = false;
 
     try {
-      if (token) await logout(token);
+      await logout();
     } catch (error) {
       logoutFailed = !(error instanceof ApiError && error.status === 401);
     } finally {

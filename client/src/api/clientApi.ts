@@ -71,14 +71,8 @@ const apiClient = async <T>(
   const url = new URL(path.replace(/^\/+/, ""), getApiBaseUrl());
   const headers = new Headers(options.headers);
   const isAuthEndpoint = /^auth(?:\/|$)/.test(path.replace(/^\/+/, ""));
-  const sessionToken =
-    !isAuthEndpoint && !headers.has("Authorization") ? localStorage.getItem("token") : null;
 
   headers.set("Accept", headers.get("Accept") ?? "application/json");
-
-  if (sessionToken) {
-    headers.set("Authorization", `Bearer ${sessionToken}`);
-  }
 
   const body = options.body === undefined ? undefined : JSON.stringify(options.body);
   if (body !== undefined) {
@@ -91,6 +85,7 @@ const apiClient = async <T>(
       ...options,
       method: options.method ?? (body === undefined ? "GET" : "POST"),
       headers,
+      credentials: "include",
       body,
     });
   } catch (error) {
@@ -118,7 +113,7 @@ const apiClient = async <T>(
   }
 
   if (!response.ok) {
-    if (response.status === 401 && sessionToken) {
+    if (response.status === 401 && !isAuthEndpoint) {
       window.dispatchEvent(new Event(AUTH_SESSION_EXPIRED_EVENT));
     }
 

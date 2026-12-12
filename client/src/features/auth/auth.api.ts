@@ -29,15 +29,12 @@ function decodeLoginResponse(value: unknown): LoginResponse {
   if (
     typeof value !== "object" ||
     value === null ||
-    !("token" in value) ||
-    typeof value.token !== "string" ||
-    !value.token.trim() ||
     !("user" in value)
   ) {
     throw new Error("Invalid login response");
   }
 
-  return { token: value.token, user: decodeUser(value.user) };
+  return { user: decodeUser(value.user) };
 }
 
 function decodeRegisterResponse(value: unknown): RegisterResponse {
@@ -65,11 +62,18 @@ export function login(credentials: LoginCredentials): Promise<LoginResponse> {
   return apiClient("auth/login", decodeLoginResponse, { method: "POST", body: credentials });
 }
 
-export function logout(token: string): Promise<MessageResponse> {
-  return apiClient("auth/logout", decodeMessageResponse, {
-    method: "POST",
-    headers: { Authorization: `Bearer ${token}` },
+export function getSession(): Promise<User> {
+  return apiClient("auth/session", (value) => {
+    if (typeof value !== "object" || value === null || !("user" in value)) {
+      throw new Error("Invalid session response");
+    }
+
+    return decodeUser(value.user);
   });
+}
+
+export function logout(): Promise<MessageResponse> {
+  return apiClient("auth/logout", decodeMessageResponse, { method: "POST" });
 }
 
 export function register(credentials: RegisterCredentials): Promise<RegisterResponse> {
