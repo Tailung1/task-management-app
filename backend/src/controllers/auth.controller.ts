@@ -8,7 +8,8 @@ import {
 } from "../utils/auth.validation.js";
 import type { AppConfig } from "../config.js";
 import { requestPasswordReset, resetPassword } from "../services/password-reset.service.js";
-import { revokeAuthTokens } from "../db/queries/auth.query.js";
+import { findUserById, revokeAuthTokens } from "../db/queries/auth.query.js";
+import { AUTH_COOKIE_NAME, getAuthCookieOptions } from "../utils/auth-cookie.js";
 
 interface PasswordResetEmailService {
   sendPasswordResetEmail(email: string, resetUrl: string): Promise<void>;
@@ -53,7 +54,7 @@ export const registerController = async (req: Request, res: Response) => {
 };
 
 export const createLoginController =
-  (jwtSecret: AppConfig["jwtSecret"]) => async (req: Request, res: Response) => {
+  (config: AppConfig) => async (req: Request, res: Response) => {
     const validation = validateLoginInput(req.body);
 
     if (!validation.valid) {
@@ -62,7 +63,12 @@ export const createLoginController =
     }
 
     try {
-      const result = await loginUser(validation.value.email, validation.value.password, jwtSecret);
+      const result = await loginUser(
+        validation.value.email,
+        validation.value.password,
+        config.jwtSecret,
+      );
+      res.cookie(AUTH_COOKIE_NAME, result.token, getAuthCookieOptions(config.isProduction));
       res.status(200).json(result);
     } catch (error) {
       if (error instanceof Error && error.message === "Invalid credentials") {
@@ -130,7 +136,30 @@ export const resetPasswordController = async (req: Request, res: Response) => {
   }
 };
 
-export const logoutController = async (req: Request, res: Response) => {
-  await revokeAuthTokens(req.user.id);
-  res.status(200).json({ message: "Logged out successfully." });
+export const createSessionController = () => async (req: Request, res: Response) => {
+  try {
+    const user = await findUserById(req.user.id);
+    if (!user) {
+      res.status(401).json({ message: "Authentication required" });
+      return;
+    }
+
+    res.status(200).json({
+      user: {
+        id: user.id,
+        name: user.name,
+        email: user.email,
+      },
+    });
+  } catch (error) {
+    console.error("Session lookup failed", error);
+    res.status(500).json({ message: "Unable to verify the current session." });
+  }
 };
+
+export const createLogoutController =
+  (isProduction: boolean) => async (req: Request, res: Response) => {
+    await revokeAuthTokens(req.user.id);
+    res.clearCookie(AUTH_COOKIE_NAME, getAuthCookieOptions(isProduction));
+    res.status(200).json({ message: "Logged out successfully." });
+  };

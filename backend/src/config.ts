@@ -3,6 +3,7 @@ import "dotenv/config";
 export interface AppConfig {
   port: number;
   jwtSecret: string;
+  isProduction: boolean;
   clientOrigins: string[];
   trustProxy: number;
   appUrl: string;
@@ -120,6 +121,7 @@ export function loadConfig(): AppConfig {
   return {
     port,
     jwtSecret,
+    isProduction,
     clientOrigins,
     trustProxy,
     appUrl,

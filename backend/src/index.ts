@@ -9,6 +9,7 @@ import { createAuthenticate } from "./middleware/auth.middleware.js";
 import { createAuthRouter } from "./routes/auth.routes.js";
 import { loadConfig } from "./config.js";
 import pool from "./db/pool.js";
+import { createValidateRequestOrigin } from "./middleware/request-origin.middleware.js";
 
 const config = loadConfig();
 const app = express();
@@ -18,6 +19,7 @@ app.set("trust proxy", config.trustProxy);
 app.use(helmet());
 app.use(
   cors({
+    credentials: true,
     origin: (origin, callback) => {
       if (!origin || config.clientOrigins.includes(origin)) {
         callback(null, true);
@@ -27,6 +29,7 @@ app.use(
     },
   }),
 );
+app.use(createValidateRequestOrigin(config.clientOrigins));
 app.use(express.json({ limit: "64kb" }));
 
 const authRateLimit = rateLimit({

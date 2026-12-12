@@ -1,9 +1,10 @@
 import { Router } from "express";
 import { rateLimit } from "express-rate-limit";
 import {
+  createLogoutController,
+  createSessionController,
   createForgotPasswordController,
   createLoginController,
-  logoutController,
   registerController,
   resetPasswordController,
 } from "../controllers/auth.controller.js";
@@ -31,8 +32,9 @@ export function createAuthRouter(config: AppConfig) {
   });
 
   router.post("/register", registerController);
-  router.post("/login", createLoginController(config.jwtSecret));
-  router.post("/logout", authenticate, logoutController);
+  router.post("/login", createLoginController(config));
+  router.get("/session", authenticate, createSessionController());
+  router.post("/logout", authenticate, createLogoutController(config.isProduction));
   router.post(
     "/forgot-password",
     forgotPasswordRateLimit,
