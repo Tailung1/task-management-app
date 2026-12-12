@@ -17,6 +17,12 @@ After you sign in, the website sends your changes to the backend. The backend sa
 
 After a change succeeds, TanStack Query reloads the affected data from the server. This keeps the page up to date, but an update can take a moment to appear.
 
+## Sign-in security
+
+After sign-in, the backend keeps the session token in an `HttpOnly` cookie rather than browser storage. The browser sends the cookie with API requests, but client-side JavaScript cannot read its value. In production the cookie is `Secure` and uses `SameSite=Lax`; state-changing requests are also restricted to the configured client origins.
+
+For production, serve the website and API over HTTPS, set `CLIENT_ORIGINS` to the exact website origin, and set the client's `VITE_API_URL` to the API URL. The website and API should be on the same site (for example, separate subdomains of one domain) for the `SameSite=Lax` cookie to work reliably. Users may need to sign in again after deploying this change because existing browser-stored tokens are no longer used.
+
 ## Tools used
 
 - Website: React, TypeScript, Vite, Tailwind CSS, and TanStack Query
