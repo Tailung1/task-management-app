@@ -1,7 +1,6 @@
 import express, { type ErrorRequestHandler } from "express";
 import cors from "cors";
 import helmet from "helmet";
-import { rateLimit } from "express-rate-limit";
 import boardRouter from "./routes/board.routes.js";
 import columnRouter from "./routes/column.routes.js";
 import taskRouter from "./routes/task.routes.js";
@@ -32,14 +31,6 @@ app.use(
 app.use(createValidateRequestOrigin(config.clientOrigins));
 app.use(express.json({ limit: "64kb" }));
 
-const authRateLimit = rateLimit({
-  windowMs: 15 * 60 * 1000,
-  limit: 10,
-  standardHeaders: "draft-8",
-  legacyHeaders: false,
-  message: { message: "Too many authentication attempts. Try again later." },
-});
-
 app.get("/api/health", async (_req, res, next) => {
   try {
     await pool.query("SELECT 1");
@@ -50,7 +41,7 @@ app.get("/api/health", async (_req, res, next) => {
 });
 const authenticate = createAuthenticate(config.jwtSecret);
 
-app.use("/api/auth", authRateLimit, createAuthRouter(config));
+app.use("/api/auth", createAuthRouter(config));
 app.use("/api/boards", authenticate, boardRouter);
 app.use("/api", authenticate, columnRouter);
 app.use("/api", authenticate, taskRouter);

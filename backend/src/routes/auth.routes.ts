@@ -16,6 +16,13 @@ export function createAuthRouter(config: AppConfig) {
   const router = Router();
   const emailService = createEmailService(config);
   const authenticate = createAuthenticate(config.jwtSecret);
+  const authRateLimit = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    limit: 10,
+    standardHeaders: "draft-8",
+    legacyHeaders: false,
+    message: { message: "Too many authentication attempts. Try again later." },
+  });
   const forgotPasswordRateLimit = rateLimit({
     windowMs: 15 * 60 * 1000,
     limit: 5,
@@ -31,8 +38,8 @@ export function createAuthRouter(config: AppConfig) {
     message: { message: "Too many password reset attempts. Try again later." },
   });
 
-  router.post("/register", registerController);
-  router.post("/login", createLoginController(config));
+  router.post("/register", authRateLimit, registerController);
+  router.post("/login", authRateLimit, createLoginController(config));
   router.get("/session", authenticate, createSessionController());
   router.post("/logout", authenticate, createLogoutController(config.isProduction));
   router.post(
