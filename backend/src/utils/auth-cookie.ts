@@ -6,7 +6,7 @@ export function getAuthCookieOptions(isProduction: boolean) {
   return {
     httpOnly: true,
     secure: isProduction,
-    sameSite: "lax" as const,
+    sameSite: isProduction ? ("none" as const) : ("lax" as const),
     path: AUTH_COOKIE_PATH,
     maxAge: AUTH_COOKIE_MAX_AGE,
   };

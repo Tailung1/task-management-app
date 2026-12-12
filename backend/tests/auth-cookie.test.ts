@@ -22,7 +22,7 @@ test("rejects missing, empty, and duplicate auth cookies", () => {
   assert.equal(readAuthCookie("auth_token=first; auth_token=second"), null);
 });
 
-test("configures an HttpOnly Lax cookie and enables Secure in production", () => {
+test("uses Lax locally and Secure SameSite=None in production", () => {
   assert.deepEqual(getAuthCookieOptions(false), {
     httpOnly: true,
     secure: false,
@@ -30,6 +30,12 @@ test("configures an HttpOnly Lax cookie and enables Secure in production", () =>
     path: AUTH_COOKIE_PATH,
     maxAge: AUTH_COOKIE_MAX_AGE,
   });
-  assert.equal(getAuthCookieOptions(true).secure, true);
+  assert.deepEqual(getAuthCookieOptions(true), {
+    httpOnly: true,
+    secure: true,
+    sameSite: "none",
+    path: AUTH_COOKIE_PATH,
+    maxAge: AUTH_COOKIE_MAX_AGE,
+  });
   assert.equal(AUTH_COOKIE_NAME, "auth_token");
 });
