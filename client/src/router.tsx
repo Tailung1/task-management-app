@@ -3,6 +3,7 @@ import type { Location } from "react-router-dom";
 import { useEffect, useState } from "react";
 import MainLayout from "./components/layout/MainLayout/MainLayout";
 import BoardPage from "./features/board/pages/BoardPage";
+import BoardIndexPage from "./features/board/pages/BoardIndexPage";
 import NoBoardState from "./features/board/pages/NoBoardState";
 import AuthLayout from "./features/auth/components/AuthLayout";
 import RequireAuth from "./features/auth/components/RequireAuth";
@@ -14,7 +15,7 @@ import ResetPasswordPage from "./features/auth/pages/ResetPasswordPage";
 const appRoutes = [
   {
     index: true,
-    element: <NoBoardState />,
+    element: <BoardIndexPage />,
   },
   {
     path: "board/:id/:boardName",
@@ -26,7 +27,13 @@ const backgroundRoutes = [
   {
     path: "/",
     element: <MainLayout />,
-    children: appRoutes,
+    children: [
+      {
+        index: true,
+        element: <NoBoardState />,
+      },
+      appRoutes[1],
+    ],
   },
 ];
 
