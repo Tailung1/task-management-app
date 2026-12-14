@@ -15,6 +15,17 @@ const app = express();
 
 app.disable("x-powered-by");
 app.set("trust proxy", config.trustProxy);
+
+app.use((req, res, next) => {
+  console.log("================================");
+  console.log("NEW WEBSITE REQUEST");
+  console.log("METHOD:", req.method);
+  console.log("TIME:", new Date().toISOString());
+  console.log("================================");
+
+  next();
+});
+
 app.use(helmet());
 app.use(
   cors({
