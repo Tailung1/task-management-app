@@ -24,8 +24,7 @@ function getReturnPath(state: unknown): string {
 
   const search =
     "search" in state.from && typeof state.from.search === "string" ? state.from.search : "";
-  const hash =
-    "hash" in state.from && typeof state.from.hash === "string" ? state.from.hash : "";
+  const hash = "hash" in state.from && typeof state.from.hash === "string" ? state.from.hash : "";
 
   return `${state.from.pathname}${search}${hash}`;
 }
@@ -38,6 +37,7 @@ export default function LoginPage() {
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [credentialsError, setCredentialsError] = useState<string | null>(null);
   const isSubmittingRef = useRef(false);
+
   const initialEmail =
     typeof location.state === "object" &&
     location.state !== null &&
@@ -45,11 +45,13 @@ export default function LoginPage() {
     typeof location.state.email === "string"
       ? location.state.email
       : "demo@task-management-app.com";
+
   const sessionExpired =
     typeof location.state === "object" &&
     location.state !== null &&
     "sessionExpired" in location.state &&
     location.state.sessionExpired === true;
+
   const logoutFailed =
     typeof location.state === "object" &&
     location.state !== null &&
@@ -95,11 +97,11 @@ export default function LoginPage() {
             ? { message: "Your session expired. Please sign in again.", type: "info" }
             : logoutFailed
               ? {
-                  message:
-                    "You are signed out on this device, but the server could not confirm the logout. If this is a shared device, sign in again when connected and log out once more.",
+                  message: `You are signed out on this device, but the server could not confirm the logout. If this is a shared device,
+                  sign in again when connected and log out once more.`,
                   type: "info",
                 }
-            : null
+              : null
       }
       footer={
         <>
@@ -122,9 +124,7 @@ export default function LoginPage() {
           setCredentialsError(null);
         }}
         initialEmail={initialEmail}
-        onForgotPassword={(email) =>
-          navigate("/auth/forgot-password", { state: { email } })
-        }
+        onForgotPassword={(email) => navigate("/auth/forgot-password", { state: { email } })}
       />
     </AuthPageLayout>
   );
