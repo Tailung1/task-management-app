@@ -13,7 +13,16 @@ export default function RequireAuth({ children }: { children: ReactNode }) {
   const location = useLocation();
 
   if (isAuthLoading) {
-    return <p role="status" className="p-6 text-center">Checking your session…</p>;
+    return (
+      <div role="status" className="p-6 text-center">
+        <p className="text-gray-800 dark:text-gray-100">Checking your session…</p>
+        <p className="mx-auto mt-2 max-w-md text-sm text-gray-600 dark:text-gray-300">
+          Our server runs on Render’s free tier and may sleep after a period of
+          inactivity. It can take a little longer to wake up—thanks for your
+          patience.
+        </p>
+      </div>
+    );
   }
 
   if (sessionCheckError) {
