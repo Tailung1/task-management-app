@@ -63,7 +63,6 @@ export default function MobileHeader() {
           <h3 className='truncate text-lg font-bold'>
             {activeBoard.data?.name ?? "No board selected"}
           </h3>{" "}
-
           <ChevronDown className='md:hidden' size={20} strokeWidth={2} aria-hidden='true' />{" "}
         </div>{" "}
       </div>{" "}
@@ -89,11 +88,7 @@ export default function MobileHeader() {
             onClick={() => setIsMenuOpen((prev) => !prev)}
           >
             {" "}
-            <EllipsisVertical
-              size={30}
-              strokeWidth={2}
-              aria-hidden='true'
-            />{" "}
+            <EllipsisVertical size={30} strokeWidth={2} aria-hidden='true' />{" "}
           </button>{" "}
           {isMenuOpen && (
             <BoardOptionsMenu
