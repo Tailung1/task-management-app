@@ -5,7 +5,8 @@ import { isUuid } from "../utils/request.validation.js";
 import { findAuthTokenVersion } from "../db/queries/auth.query.js";
 import { readAuthCookie } from "../utils/auth-cookie.js";
 
-export const createAuthenticate = (jwtSecret: AppConfig["jwtSecret"]) =>
+export const createAuthenticate =
+  (jwtSecret: AppConfig["jwtSecret"]) =>
   async (req: Request, res: Response, next: NextFunction) => {
     let decoded: string | jwt.JwtPayload;
     try {
