@@ -13,7 +13,7 @@ export default function NotFoundPage() {
 
       <section className='flex flex-1 items-center justify-center px-6 py-12'>
         <div className='w-full max-w-xl text-center'>
-          <p className='text-[clamp(7rem,22vw,11rem)] font-bold leading-none tracking-[-0.08em] text-[#D95D39]'>
+          <p className='text-[clamp(7rem,22vw,11rem)] font-bold leading-none tracking-[-0.04em] text-[#D95D39]'>
             404
           </p>
           <h1 className='mt-6 text-3xl font-bold tracking-tight sm:text-4xl'>Page not found</h1>
