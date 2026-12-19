@@ -3,6 +3,7 @@ import type { Board } from "../../board.types";
 import { useDeleteBoard } from "../../board.queries";
 import { useNavigate } from "react-router-dom";
 import { useBoards } from "../../board.queries";
+import { getBoardPath } from "../../board.routing";
 
 export default function DeleteBoardModal({ board }: { board: Board }) {
   const { setActiveModal } = useModalContext();
@@ -18,9 +19,7 @@ export default function DeleteBoardModal({ board }: { board: Board }) {
         const nextBoard = data?.find((board) => board.id !== id);
 
         if (nextBoard) {
-          navigate(`/board/${nextBoard.id}/${nextBoard.name}`, {
-            replace: true,
-          });
+          navigate(getBoardPath(nextBoard), { replace: true });
         } else {
           navigate("/");
         }

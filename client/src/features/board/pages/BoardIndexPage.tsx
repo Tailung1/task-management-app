@@ -1,6 +1,7 @@
 import { Navigate } from "react-router-dom";
 import { useBoards } from "../board.queries";
 import NoBoardState from "./NoBoardState";
+import { getBoardPath } from "../board.routing";
 
 export default function BoardIndexPage() {
   const { data: boards, isPending, isError, error } = useBoards();
@@ -26,9 +27,5 @@ export default function BoardIndexPage() {
     return <NoBoardState />;
   }
 
-  const boardName = encodeURIComponent(
-    firstBoard.name.trim().replace(/\s+/g, "-").toLowerCase(),
-  );
-
-  return <Navigate to={`/board/${firstBoard.id}/${boardName}`} replace />;
+  return <Navigate to={getBoardPath(firstBoard)} replace />;
 }

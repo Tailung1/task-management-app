@@ -4,6 +4,7 @@ import { Plus, X, GripVertical } from "lucide-react";
 import { useCreateBoard } from "../../board.queries";
 import { useNavigate } from "react-router-dom";
 import type { BoardSummary } from "../../board.types";
+import { getBoardPath } from "../../board.routing";
 
 export default function CreateBoardModal() {
   const { setActiveModal } = useModalContext();
@@ -25,7 +26,7 @@ export default function CreateBoardModal() {
   }
   function onSuccess(createdBoard: BoardSummary) {
     setActiveModal(null);
-    navigate(`/board/${createdBoard.id}/${createdBoard.name}`);
+    navigate(getBoardPath(createdBoard));
   }
 
   function handleCreateBoard() {
