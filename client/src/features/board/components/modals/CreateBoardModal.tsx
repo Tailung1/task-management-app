@@ -14,6 +14,7 @@ export default function CreateBoardModal() {
   const navigate = useNavigate();
 
   function addColumn() {
+    if (columns.length >= 50) return;
     setColumns((current) => [...current, ""]);
   }
 
@@ -102,7 +103,7 @@ export default function CreateBoardModal() {
           <div className='mb-3 flex items-center justify-between'>
             <label className='text-xs font-bold text-[#828FA3]'>BOARD COLUMNS</label>
 
-            <span className='text-xs text-[#828FA3]'>{columns.length}</span>
+            <span className='text-xs text-[#828FA3]'>{columns.length} / 50</span>
           </div>
 
           <div className='space-y-2.5 max-h-30 pr-2 overflow-y-auto scrollbar [scrollbar-gutter:stable]'>
@@ -172,6 +173,7 @@ export default function CreateBoardModal() {
           <button
             type='button'
             onClick={addColumn}
+            disabled={columns.length >= 50}
             className='
                 mt-3 flex w-full items-center justify-center
                 gap-2 rounded-md
@@ -187,6 +189,7 @@ export default function CreateBoardModal() {
                 dark:text-[#F39A7E]
                 dark:hover:border-[#F39A7E]
                 dark:hover:bg-[#E66A4E]/10
+                disabled:cursor-not-allowed disabled:opacity-60
               '
           >
             <Plus size={16} />

@@ -12,6 +12,7 @@ export default function EditBoardModal({ board }: { board: Board }) {
   const [columnsMarkedForDeletion, setColumnsMarkedForDeletion] = useState<Set<string>>(
     () => new Set(),
   );
+  const activeColumnCount = columns.length - columnsMarkedForDeletion.size;
 
   function updateColumnName(id: string, name: string) {
     setColumns((current) =>
@@ -20,6 +21,8 @@ export default function EditBoardModal({ board }: { board: Board }) {
   }
 
   function addColumn() {
+    if (activeColumnCount >= 50) return;
+
     setColumns((current) => [
       ...current,
       {
@@ -91,7 +94,9 @@ export default function EditBoardModal({ board }: { board: Board }) {
 
       {/* Columns */}
       <div className='mb-6'>
-        <p className='mb-2 text-xs font-bold text-[#828FA3]'>Board Columns</p>
+        <p className='mb-2 text-xs font-bold text-[#828FA3]'>
+          Board Columns ({activeColumnCount} / 50)
+        </p>
 
         <div
           className={`flex flex-col gap-3 max-h-39 overflow-y-auto scrollbar ${columns.length > 3 && "pr-2"}`}
@@ -143,7 +148,8 @@ export default function EditBoardModal({ board }: { board: Board }) {
         <button
           type='button'
           onClick={addColumn}
-          className='mt-4 flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#E66A4E]/10 py-2.5 text-sm font-bold text-[#E66A4E] transition-colors hover:bg-[#E66A4E]/20'
+          disabled={activeColumnCount >= 50}
+          className='mt-4 flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#E66A4E]/10 py-2.5 text-sm font-bold text-[#E66A4E] transition-colors hover:bg-[#E66A4E]/20 disabled:cursor-not-allowed disabled:opacity-60'
         >
           <Plus size={18} />
           Add New Column
