@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type SubmitEvent } from "react";
 import { useModalContext } from "../../../../contexts/ModalContext";
 import { Plus, X, GripVertical } from "lucide-react";
 import { useCreateBoard } from "../../board.queries";
@@ -29,7 +29,8 @@ export default function CreateBoardModal() {
     navigate(getBoardPath(createdBoard));
   }
 
-  function handleCreateBoard() {
+  function handleCreateBoard(event: SubmitEvent<HTMLFormElement>) {
+    event.preventDefault();
     const name = boardName.trim();
     const columnNames = columns.map((column) => column.trim()).filter(Boolean);
 
@@ -41,7 +42,10 @@ export default function CreateBoardModal() {
   }
 
   return (
-    <div className='w-full max-w-130 overflow-hidden rounded-xl bg-white  dark:bg-[#2B2C37]'>
+    <form
+      onSubmit={handleCreateBoard}
+      className='w-full max-w-130 overflow-hidden rounded-xl bg-white dark:bg-[#2B2C37]'
+    >
       {/* Header */}
       <div className='flex items-start justify-between px-7 pt-7'>
         <div>
@@ -198,8 +202,7 @@ export default function CreateBoardModal() {
 
       <div className='bg-[#F8F8F8] px-7 py-5 dark:bg-[#20212C]'>
         <button
-          type='button'
-          onClick={handleCreateBoard}
+          type='submit'
           disabled={!boardName.trim() || createBoard.isPending}
           className='
               w-full rounded-full
@@ -215,6 +218,6 @@ export default function CreateBoardModal() {
           {createBoard.isPending ? "Creating..." : "Create New Board"}
         </button>
       </div>
-    </div>
+    </form>
   );
 }
