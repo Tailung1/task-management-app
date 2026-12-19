@@ -51,5 +51,9 @@ export default function ModalRenderer({ task, board }: ModalRendererProps) {
         activeModalForDisplay = <DeleteTaskModal taskId={task.id} boardId={board.id} />;
       }
   }
-  return <ModalOverlay>{activeModalForDisplay}</ModalOverlay>;
+  return (
+    <ModalOverlay key={activeModal}>
+      {activeModalForDisplay}
+    </ModalOverlay>
+  );
 }
