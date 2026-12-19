@@ -1,14 +1,14 @@
+import { useQueryClient } from "@tanstack/react-query";
 import { useModalContext } from "../../../../contexts/ModalContext";
 import type { Board } from "../../board.types";
-import { useDeleteBoard } from "../../board.queries";
+import { boardKeys, useDeleteBoard } from "../../board.queries";
 import { useNavigate } from "react-router-dom";
-import { useBoards } from "../../board.queries";
 import { getBoardPath } from "../../board.routing";
 
 export default function DeleteBoardModal({ board }: { board: Board }) {
   const { setActiveModal } = useModalContext();
   const deleteBoard = useDeleteBoard();
-  const { data } = useBoards();
+  const queryClient = useQueryClient();
   const navigate = useNavigate();
 
   function handleDelete(id: string) {
@@ -16,7 +16,8 @@ export default function DeleteBoardModal({ board }: { board: Board }) {
       onSuccess: () => {
         setActiveModal(null);
 
-        const nextBoard = data?.find((board) => board.id !== id);
+        const boards = queryClient.getQueryData<Board[]>(boardKeys.list()) ?? [];
+        const nextBoard = boards.find((board) => board.id !== id);
 
         if (nextBoard) {
           navigate(getBoardPath(nextBoard), { replace: true });
