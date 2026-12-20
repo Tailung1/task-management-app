@@ -12,6 +12,8 @@ export default function DeleteBoardModal({ board }: { board: Board }) {
   const navigate = useNavigate();
 
   function handleDelete(id: string) {
+    if (deleteBoard.isPending) return;
+
     deleteBoard.mutate(id, {
       onSuccess: () => {
         setActiveModal(null);
@@ -37,19 +39,27 @@ export default function DeleteBoardModal({ board }: { board: Board }) {
         within it. This action cannot be undone.
       </p>
 
+      {deleteBoard.isError && (
+        <p className='mb-4 text-sm text-red-500' role='alert'>
+          {deleteBoard.error.message}
+        </p>
+      )}
+
       <div className='flex flex-col gap-3'>
         <button
           type='button'
           onClick={() => handleDelete(board.id)}
-          className='w-full cursor-pointer rounded-full bg-[#EA5555] py-3 text-sm font-bold text-white transition-colors hover:bg-[#FF6B6B]'
+          disabled={deleteBoard.isPending}
+          className='w-full cursor-pointer rounded-full bg-[#EA5555] py-3 text-sm font-bold text-white transition-colors hover:bg-[#FF6B6B] disabled:cursor-not-allowed disabled:opacity-60'
         >
-          Delete
+          {deleteBoard.isPending ? "Deleting..." : "Delete"}
         </button>
 
         <button
           type='button'
           onClick={() => setActiveModal(null)}
-          className='w-full cursor-pointer rounded-full bg-[#E4E4E7] py-3 text-sm font-bold text-[#20212C] transition-colors hover:bg-[#D4D4D8] dark:bg-[#4B4C5C] dark:text-white dark:hover:bg-[#5A5B6B]'
+          disabled={deleteBoard.isPending}
+          className='w-full cursor-pointer rounded-full bg-[#E4E4E7] py-3 text-sm font-bold text-[#20212C] transition-colors hover:bg-[#D4D4D8] disabled:cursor-not-allowed disabled:opacity-60 dark:bg-[#4B4C5C] dark:text-white dark:hover:bg-[#5A5B6B]'
         >
           Cancel
         </button>
