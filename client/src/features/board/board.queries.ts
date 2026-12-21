@@ -15,6 +15,7 @@ export function useBoards() {
     queryKey: boardKeys.list(),
     queryFn: getBoards,
     enabled: isAuthenticated,
+    staleTime: Infinity,
   });
 }
 
@@ -41,6 +42,7 @@ export function useBoardDetails(boardId: string | undefined) {
       return getBoardDetails(boardId);
     },
     enabled: isAuthenticated && Boolean(boardId),
+    staleTime: Infinity,
   });
 }
 
