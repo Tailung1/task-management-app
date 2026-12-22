@@ -66,11 +66,7 @@ export function useDeleteBoard() {
   return useMutation({
     mutationFn: (id: string) => deleteBoard(id),
 
-    onSuccess: (_, id) => {
-      queryClient.removeQueries({
-        queryKey: boardKeys.detail(id),
-      });
-
+    onSuccess: () => {
       queryClient.invalidateQueries({
         queryKey: boardKeys.list(),
       });
