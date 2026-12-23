@@ -67,6 +67,7 @@ export function useDeleteBoard() {
     mutationFn: (id: string) => deleteBoard(id),
 
     onMutate: async (id: string) => {
+      // Prevent in-flight fetches from overwriting the optimistic cache update.
       await Promise.all([
         queryClient.cancelQueries({ queryKey: boardKeys.list() }),
         queryClient.cancelQueries({ queryKey: boardKeys.detail(id) }),
@@ -80,6 +81,7 @@ export function useDeleteBoard() {
       );
       queryClient.removeQueries({ queryKey: boardKeys.detail(id), exact: true });
 
+      // Preserve the previous cache values so onError can restore them if deletion fails.
       return { previousBoards, previousDetail };
     },
 
@@ -91,6 +93,5 @@ export function useDeleteBoard() {
         queryClient.setQueryData(boardKeys.detail(id), context.previousDetail);
       }
     },
-
   });
 }
