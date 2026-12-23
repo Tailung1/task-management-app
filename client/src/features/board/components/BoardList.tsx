@@ -9,7 +9,7 @@ export default function BoardList() {
   const { data, isFetching, isPending, isError, error } = useBoards();
   const { setActiveModal } = useModalContext();
 
-  if (isFetching || isPending) return <BoardListSkeleton isFetching={isFetching} />;
+  if (isPending) return <BoardListSkeleton isFetching={isFetching} />;
 
   if (isError) {
     return (
