@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { createBoard, deleteBoard, getBoardDetails, getBoards, updateBoard } from "./board.api";
-import type { CreateBoardInput, UpdateBoardInput } from "./board.types";
+import type { Board, BoardSummary, CreateBoardInput, UpdateBoardInput } from "./board.types";
 import useAuthContext from "../../contexts/AuthContext";
 
 export const boardKeys = {
@@ -66,10 +66,31 @@ export function useDeleteBoard() {
   return useMutation({
     mutationFn: (id: string) => deleteBoard(id),
 
-    onSuccess: () => {
-      queryClient.invalidateQueries({
-        queryKey: boardKeys.list(),
-      });
+    onMutate: async (id: string) => {
+      await Promise.all([
+        queryClient.cancelQueries({ queryKey: boardKeys.list() }),
+        queryClient.cancelQueries({ queryKey: boardKeys.detail(id) }),
+      ]);
+
+      const previousBoards = queryClient.getQueryData<BoardSummary[]>(boardKeys.list());
+      const previousDetail = queryClient.getQueryData<Board>(boardKeys.detail(id));
+
+      queryClient.setQueryData<BoardSummary[]>(boardKeys.list(), (boards) =>
+        boards?.filter((board) => board.id !== id),
+      );
+      queryClient.removeQueries({ queryKey: boardKeys.detail(id), exact: true });
+
+      return { previousBoards, previousDetail };
     },
+
+    onError: (_error, id, context) => {
+      if (context?.previousBoards) {
+        queryClient.setQueryData(boardKeys.list(), context.previousBoards);
+      }
+      if (context?.previousDetail) {
+        queryClient.setQueryData(boardKeys.detail(id), context.previousDetail);
+      }
+    },
+
   });
 }

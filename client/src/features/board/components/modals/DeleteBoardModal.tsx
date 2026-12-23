@@ -14,16 +14,19 @@ export default function DeleteBoardModal({ board }: { board: Board }) {
   function handleDelete(id: string) {
     if (deleteBoard.isPending) return;
 
-    deleteBoard.mutate(id, {
-      onSuccess: () => {
-        setActiveModal(null);
-        const nextBoard = boards.find((board) => board.id !== id);
+    setActiveModal(null);
+    const nextBoard = boards.find((candidate) => candidate.id !== id);
 
-        if (nextBoard) {
-          navigate(getBoardPath(nextBoard), { replace: true });
-        } else {
-          navigate("/");
-        }
+    if (nextBoard) {
+      navigate(getBoardPath(nextBoard), { replace: true });
+    } else {
+      navigate("/", { replace: true });
+    }
+
+    deleteBoard.mutate(id, {
+      onError: () => {
+        navigate(getBoardPath(board), { replace: true });
+        setActiveModal("delete-board");
       },
     });
   }
