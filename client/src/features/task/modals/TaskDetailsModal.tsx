@@ -128,9 +128,8 @@ export default function TaskDetailsModal({ task, board }: TaskDetailsModalProps)
                 key={subtask.id}
                 type='button'
                 aria-pressed={isCompleted}
-                disabled={updateTaskMutation.isPending}
                 onClick={() => toggleSubtask(subtask.id)}
-                className='flex w-full items-center gap-3 rounded bg-[#F4F4F5] px-3 py-3 text-left transition hover:bg-[#EDEDED] disabled:cursor-not-allowed disabled:opacity-60 dark:bg-[#20212C] dark:hover:bg-[#262735]'
+                className='flex w-full items-center gap-3 rounded bg-[#F4F4F5] px-3 py-3 text-left transition hover:bg-[#EDEDED] dark:bg-[#20212C] dark:hover:bg-[#262735]'
               >
                 <span
                   className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-sm border ${
