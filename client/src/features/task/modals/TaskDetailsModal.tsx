@@ -23,6 +23,7 @@ export default function TaskDetailsModal({ task, board }: TaskDetailsModalProps)
     const updatedSubtasks = subtasks.map((subtask) =>
       subtask.id === id ? { ...subtask, isCompleted: !subtask.isCompleted } : subtask,
     );
+    setSubtasks(updatedSubtasks);
     updateTaskMutation.mutate(
       {
         taskId: task.id,
@@ -33,7 +34,7 @@ export default function TaskDetailsModal({ task, board }: TaskDetailsModalProps)
         },
       },
       {
-        onSuccess: () => setSubtasks(updatedSubtasks),
+        onError: () => setSubtasks(subtasks),
       },
     );
   };

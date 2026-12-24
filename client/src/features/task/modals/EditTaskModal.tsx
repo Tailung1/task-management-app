@@ -76,19 +76,16 @@ export default function EditTaskModal({
           title: subtask.title.trim(),
         }));
 
-    updateTaskMutation.mutate(
-      {
-        taskId: task.id,
-        data: {
-          title: title.trim(),
-          description: description.trim() || null,
-          subtasks: updatedSubtasks,
-        },
+    setActiveModal(null);
+
+    updateTaskMutation.mutate({
+      taskId: task.id,
+      data: {
+        title: title.trim(),
+        description: description.trim() || null,
+        subtasks: updatedSubtasks,
       },
-      {
-        onSuccess: () => setActiveModal(null),
-      },
-    );
+    });
   };
 
   return (
