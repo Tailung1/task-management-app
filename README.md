@@ -19,9 +19,11 @@ Some changes, such as editing a task, moving it to another column, and deleting 
 
 ## Sign-in security
 
-After sign-in, the backend keeps the session token in an `HttpOnly` cookie rather than browser storage. The browser sends the cookie with API requests, but client-side JavaScript cannot read its value. In production the cookie is `Secure` and uses `SameSite=Lax`; state-changing requests are also restricted to the configured client origins.
+After sign-in, the backend keeps the session token in an `HttpOnly` cookie rather than browser storage. The browser stores and sends the cookie with API requests, but client-side JavaScript cannot read its value. In production the cookie is `Secure` and uses `SameSite=None`; state-changing requests are also restricted to the configured client origins.
 
-For production, serve the website and API over HTTPS, set `CLIENT_ORIGINS` to the exact website origin, and set the client's `VITE_API_URL` to the API URL. The website and API should be on the same site (for example, separate subdomains of one domain) for the `SameSite=Lax` cookie to work reliably. Users may need to sign in again after deploying this change because existing browser-stored tokens are no longer used.
+The current production deployment hosts the website and API at different Render domains. Because the API's sign-in cookie is cross-site from the website, production sets it with `SameSite=None; Secure` so browsers can send it with API requests. This is a temporary accommodation for the separate domains, not a way to override browser privacy settings: browsers that block third-party cookies, including some Incognito/private browsing configurations, may still block the cookie. In that case, sign-in may appear to succeed but later requests for protected data can fail. The browser stores the cookie; it is not saved by the backend.
+
+For production, serve the website and API over HTTPS, set `CLIENT_ORIGINS` to the exact website origin, and set the client's `VITE_API_URL` to the API URL. A more reliable deployment is to route API requests through the website's own origin (for example, proxy `https://your-site.example/api` to the backend), or use a domain setup the browser treats as same-site. This avoids relying on third-party-cookie access. State-changing requests are also restricted to the configured client origins.
 
 ## Tools used
 
