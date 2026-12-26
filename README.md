@@ -15,7 +15,7 @@ The app is hosted on Render's free plan, so the first response after a period of
 
 After you sign in, the website sends your changes to the backend. The backend saves your boards and tasks in PostgreSQL, so they are still there when you return.
 
-After a change succeeds, TanStack Query reloads the affected data from the server. This keeps the page up to date, but an update can take a moment to appear.
+Some changes, such as editing a task, moving it to another column, and deleting a board, appear in the interface immediately while the request is in progress. These optimistic updates make the app feel more responsive. After task edits and moves, the app refreshes the affected server data to keep its cache in sync. Other changes appear after the server responds and the affected data is refreshed, so they may take a moment to show.
 
 ## Sign-in security
 
