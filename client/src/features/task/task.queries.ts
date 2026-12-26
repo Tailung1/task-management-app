@@ -7,6 +7,7 @@ import type {
   UpdateTaskVariables,
   DeleteTaskVariables,
   UpdateTaskStatusVariables,
+  Task
 } from "./task.types";
 
 export const useCreateTask = (boardId: string) => {
@@ -69,6 +70,40 @@ export const useUpdateTask = (boardId: string) => {
 export const useUpdateTaskStatus = (boardId: string) => {
   const queryClient = useQueryClient();
   return useMutation({
+    onMutate: (input: UpdateTaskStatusVariables) => {
+      queryClient.setQueryData<Board>(boardKeys.detail(boardId), (board) => {
+        if (!board) return board;
+
+        let movedTask: Task | undefined;
+
+        const columns = board.columns.map((column) => {
+          const task = column.tasks.find((task) => task.id === input.taskId);
+
+          if (task) {
+            movedTask = { ...task, columnId: input.columnId };
+
+            return {
+              ...column,
+              tasks: column.tasks.filter((task) => task.id !== input.taskId),
+            };
+          }
+
+          return column;
+        });
+
+        if (!movedTask) return board;
+
+        return {
+          ...board,
+          columns: columns.map((column) =>
+            column.id === input.columnId
+              ? { ...column, tasks: [...column.tasks, movedTask!] }
+              : column,
+          ),
+        };
+      });
+    },
+
     mutationFn: (input: UpdateTaskStatusVariables) => updateTaskStatus(input),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: boardKeys.detail(boardId) });

@@ -40,14 +40,8 @@ export default function TaskDetailsModal({ task, board }: TaskDetailsModalProps)
   };
 
   const handleTaskStatusUpdate = (columnId: string) => {
-    updateTaskStatusMutation.mutate(
-      { taskId: task.id, columnId },
-      {
-        onSuccess: () => {
-          (setColumnId(columnId), setActiveModal(null));
-        },
-      },
-    );
+    setActiveModal(null);
+    updateTaskStatusMutation.mutate({ taskId: task.id, columnId });
   };
 
   return (
