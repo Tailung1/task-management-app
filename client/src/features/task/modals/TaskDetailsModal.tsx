@@ -9,11 +9,10 @@ export default function TaskDetailsModal({ task, board }: TaskDetailsModalProps)
   const [subtasks, setSubtasks] = useState(task.subtasks);
   const updateTaskMutation = useUpdateTask(board.id);
   const updateTaskStatusMutation = useUpdateTaskStatus(board.id);
-  const [columnId, setColumnId] = useState(task.columnId);
   const [showStatusMenu, setShowStatusMenu] = useState(false);
   const [showTaskMenu, setShowTaskMenu] = useState(false);
 
-  const currentColumn = board.columns.find((column) => column.id === columnId);
+  const currentColumn = board.columns.find((column) => column.id === task.columnId);
 
   const completedCount = subtasks.filter((subtask) => subtask.isCompleted).length;
 
@@ -182,7 +181,7 @@ export default function TaskDetailsModal({ task, board }: TaskDetailsModalProps)
                 type='button'
                 onClick={() => handleTaskStatusUpdate(column.id)}
                 className={`block w-full px-4 py-3 text-left text-sm transition hover:bg-gray-100 dark:hover:bg-[#20212C] ${
-                  column.id === columnId
+                  column.id === task.columnId
                     ? "font-semibold text-[#E66A4E]"
                     : "text-[#20212C] dark:text-white"
                 }`}
