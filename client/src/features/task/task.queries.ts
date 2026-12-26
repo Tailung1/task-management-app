@@ -105,7 +105,7 @@ export const useUpdateTaskStatus = (boardId: string) => {
     },
 
     mutationFn: (input: UpdateTaskStatusVariables) => updateTaskStatus(input),
-    onSuccess: () => {
+    onSettled: () => {
       queryClient.invalidateQueries({ queryKey: boardKeys.detail(boardId) });
     },
   });
