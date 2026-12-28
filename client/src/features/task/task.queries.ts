@@ -152,9 +152,27 @@ export const useUpdateTaskStatus = (boardId: string) => {
 
 export const useDeleteTask = () => {
   const queryClient = useQueryClient();
+
   return useMutation({
+    onMutate: async ({ taskId, boardId }: DeleteTaskVariables) => {
+      const queryKey = boardKeys.detail(boardId);
+
+      queryClient.setQueryData<Board>(queryKey, (board) =>
+        board
+          ? {
+              ...board,
+              columns: board.columns.map((column) => ({
+                ...column,
+                tasks: column.tasks.filter((task) => task.id !== taskId),
+              })),
+            }
+          : board,
+      );
+    },
+
     mutationFn: ({ taskId }: DeleteTaskVariables) => deleteTask(taskId),
-    onSuccess: (_, { boardId }) => {
+
+    onSettled: (_, _error, { boardId }) => {
       queryClient.invalidateQueries({ queryKey: boardKeys.detail(boardId) });
     },
   });
