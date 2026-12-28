@@ -47,24 +47,19 @@ export default function CreateTaskModal({ boardId, boardColumns }: CreateTaskMod
     if (!title.trim() || !selectedColumn || subtasks.some((subtask) => !subtask.title.trim())) {
       return;
     }
-
-    createTaskMutation.mutate(
-      {
-        columnId: selectedColumn.id,
-        data: {
-          title: title.trim(),
-          description: description.trim() || null,
-          subtasks: subtasks.map((subtask) => ({
-            ...subtask,
-            title: subtask.title.trim(),
-          })),
-          position: selectedColumn.tasks.length,
-        },
+    setActiveModal(null);
+    createTaskMutation.mutate({
+      columnId: selectedColumn.id,
+      data: {
+        title: title.trim(),
+        description: description.trim() || null,
+        subtasks: subtasks.map((subtask) => ({
+          ...subtask,
+          title: subtask.title.trim(),
+        })),
+        position: selectedColumn.tasks.length,
       },
-      {
-        onSuccess: () => setActiveModal(null),
-      },
-    );
+    });
   }
 
   return (

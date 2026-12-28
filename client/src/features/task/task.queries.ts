@@ -16,6 +16,10 @@ export const useCreateTask = (boardId: string) => {
     onMutate: async (input: CreateTaskVariables) => {
       const queryKey = boardKeys.detail(boardId);
 
+      await queryClient.cancelQueries({ queryKey });
+
+      const previousBoard = queryClient.getQueryData<Board>(queryKey);
+
       queryClient.setQueryData<Board>(queryKey, (board) =>
         board
           ? {
@@ -45,6 +49,8 @@ export const useCreateTask = (boardId: string) => {
             }
           : board,
       );
+
+      return { previousBoard };
     },
     mutationFn: (input: CreateTaskVariables) => createTask(input),
     onSuccess: () => {
