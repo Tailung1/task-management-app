@@ -157,6 +157,10 @@ export const useDeleteTask = () => {
     onMutate: async ({ taskId, boardId }: DeleteTaskVariables) => {
       const queryKey = boardKeys.detail(boardId);
 
+      await queryClient.cancelQueries({ queryKey });
+
+      const previousBoard = queryClient.getQueryData<Board>(queryKey);
+
       queryClient.setQueryData<Board>(queryKey, (board) =>
         board
           ? {
@@ -168,9 +172,17 @@ export const useDeleteTask = () => {
             }
           : board,
       );
+
+      return { previousBoard };
     },
 
     mutationFn: ({ taskId }: DeleteTaskVariables) => deleteTask(taskId),
+
+    onError: (_error, { boardId }, context) => {
+      if (context?.previousBoard) {
+        queryClient.setQueryData(boardKeys.detail(boardId), context.previousBoard);
+      }
+    },
 
     onSettled: (_, _error, { boardId }) => {
       queryClient.invalidateQueries({ queryKey: boardKeys.detail(boardId) });
