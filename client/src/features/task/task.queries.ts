@@ -12,6 +12,7 @@ import type {
 
 export const useCreateTask = (boardId: string) => {
   const queryClient = useQueryClient();
+
   return useMutation({
     onMutate: async (input: CreateTaskVariables) => {
       const queryKey = boardKeys.detail(boardId);
@@ -52,9 +53,19 @@ export const useCreateTask = (boardId: string) => {
 
       return { previousBoard };
     },
+
     mutationFn: (input: CreateTaskVariables) => createTask(input),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: boardKeys.detail(boardId) });
+
+    onError: (_error, _input, context) => {
+      if (context?.previousBoard) {
+        queryClient.setQueryData(boardKeys.detail(boardId), context.previousBoard);
+      }
+    },
+
+    onSettled: () => {
+      queryClient.invalidateQueries({
+        queryKey: boardKeys.detail(boardId),
+      });
     },
   });
 };
