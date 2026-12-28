@@ -48,6 +48,7 @@ export default function CreateTaskModal({ boardId, boardColumns }: CreateTaskMod
       return;
     }
     setActiveModal(null);
+
     createTaskMutation.mutate({
       columnId: selectedColumn.id,
       data: {
