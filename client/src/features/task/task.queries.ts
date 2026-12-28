@@ -7,12 +7,45 @@ import type {
   UpdateTaskVariables,
   DeleteTaskVariables,
   UpdateTaskStatusVariables,
-  Task
+  Task,
 } from "./task.types";
 
 export const useCreateTask = (boardId: string) => {
   const queryClient = useQueryClient();
   return useMutation({
+    onMutate: async (input: CreateTaskVariables) => {
+      const queryKey = boardKeys.detail(boardId);
+
+      queryClient.setQueryData<Board>(queryKey, (board) =>
+        board
+          ? {
+              ...board,
+              columns: board.columns.map((column) =>
+                column.id === input.columnId
+                  ? {
+                      ...column,
+                      tasks: [
+                        ...column.tasks,
+                        {
+                          id: crypto.randomUUID(),
+                          title: input.data.title,
+                          description: input.data.description ?? undefined,
+                          position: input.data.position,
+                          subtasks: input.data.subtasks.map((subtask) => ({
+                            ...subtask,
+                            id: subtask.id ?? crypto.randomUUID(),
+                          })),
+                          columnId: input.columnId,
+                          status: "todo",
+                        },
+                      ],
+                    }
+                  : column,
+              ),
+            }
+          : board,
+      );
+    },
     mutationFn: (input: CreateTaskVariables) => createTask(input),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: boardKeys.detail(boardId) });
