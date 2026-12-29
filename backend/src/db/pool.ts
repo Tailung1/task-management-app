@@ -10,7 +10,7 @@ const useSSL = process.env.DB_SSL === "true";
 
 const pool = new Pool({
   connectionString,
-  ssl: isProduction && useSSL ? { rejectUnauthorized: false } : false,
+  ssl: isProduction && useSSL ? { rejectUnauthorized: true } : false,
 });
 
 export default pool;
