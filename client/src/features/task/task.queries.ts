@@ -122,6 +122,7 @@ export const useUpdateTaskStatus = (boardId: string) => {
   return useMutation({
     onMutate: (input: UpdateTaskStatusVariables) => {
       queryClient.setQueryData<Board>(boardKeys.detail(boardId), (board) => {
+        // Returning undefined skips the cache update and preserves existing data.
         if (!board) return board;
 
         let movedTask: Task | undefined;
