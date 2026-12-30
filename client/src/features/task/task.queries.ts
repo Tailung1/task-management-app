@@ -1,6 +1,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { boardKeys } from "../board/board.queries";
 import type { Board } from "../board/board.types";
+import { useModalContext } from "../../contexts/ModalContext";
 import { createTask, updateTask, deleteTask, updateTaskStatus } from "./task.api";
 import type {
   CreateTaskVariables,
@@ -12,14 +13,15 @@ import type {
 
 export const useCreateTask = (boardId: string) => {
   const queryClient = useQueryClient();
+  const { setActiveTaskId } = useModalContext();
+  const queryKey = boardKeys.detail(boardId);
 
   return useMutation({
     onMutate: async (input: CreateTaskVariables) => {
-      const queryKey = boardKeys.detail(boardId);
-
       await queryClient.cancelQueries({ queryKey });
 
       const previousBoard = queryClient.getQueryData<Board>(queryKey);
+      const optimisticTaskId = crypto.randomUUID();
 
       queryClient.setQueryData<Board>(queryKey, (board) =>
         board
@@ -32,7 +34,7 @@ export const useCreateTask = (boardId: string) => {
                       tasks: [
                         ...column.tasks,
                         {
-                          id: crypto.randomUUID(),
+                          id: optimisticTaskId,
                           title: input.data.title,
                           description: input.data.description ?? undefined,
                           position: input.data.position,
@@ -51,21 +53,48 @@ export const useCreateTask = (boardId: string) => {
           : board,
       );
 
-      return { previousBoard };
+      return { previousBoard, optimisticTaskId };
     },
 
     mutationFn: (input: CreateTaskVariables) => createTask(input),
 
+    onSuccess: (createdTask, _input, context) => {
+      if (!context) return;
+
+      queryClient.setQueryData<Board>(queryKey, (board) =>
+        board
+          ? {
+              ...board,
+              columns: board.columns.map((column) => ({
+                ...column,
+                tasks: column.tasks.map((task) =>
+                  task.id === context.optimisticTaskId
+                    ? {
+                        ...task,
+                        id: createdTask.id,
+                        columnId: createdTask.columnId,
+                        title: createdTask.title,
+                        description: createdTask.description ?? undefined,
+                      }
+                    : task,
+                ),
+              })),
+            }
+          : board,
+      );
+      setActiveTaskId((taskId) =>
+        taskId === context.optimisticTaskId ? createdTask.id : taskId,
+      );
+    },
+
     onError: (_error, _input, context) => {
       if (context?.previousBoard) {
-        queryClient.setQueryData(boardKeys.detail(boardId), context.previousBoard);
+        queryClient.setQueryData(queryKey, context.previousBoard);
       }
     },
 
     onSettled: () => {
-      queryClient.invalidateQueries({
-        queryKey: boardKeys.detail(boardId),
-      });
+      queryClient.invalidateQueries({ queryKey });
     },
   });
 };
