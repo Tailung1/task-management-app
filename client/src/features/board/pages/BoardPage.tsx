@@ -1,4 +1,3 @@
-import { useState } from "react";
 import EmptyBoardState from "./EmptyBoardState";
 import NoBoardState from "./NoBoardState";
 import BoardView from "./BoardView";
@@ -7,9 +6,8 @@ import ModalRenderer from "../../../components/modal/ModalRenderer";
 import useActiveBoard from "../hooks/useActiveBoard";
 
 export default function BoardPage() {
-  const { activeModal, setActiveModal } = useModalContext();
+  const { activeModal, setActiveModal, activeTaskId, setActiveTaskId } = useModalContext();
   const { data: board, isPending, isFetching, isError, error } = useActiveBoard();
-  const [activeTaskId, setActiveTaskId] = useState<string | null>(null);
 
   if (isPending && isFetching) {
     return (
@@ -31,9 +29,8 @@ export default function BoardPage() {
     return <NoBoardState />;
   }
 
-  const activeTask = board.columns
-    .flatMap((column) => column.tasks)
-    .find((task) => task.id === activeTaskId);
+  const boardTasks = board.columns.flatMap((column) => column.tasks);
+  const activeTask = boardTasks.find((task) => task.id === activeTaskId);
 
   const handleTaskSelect = (taskId: string) => {
     setActiveTaskId(taskId);

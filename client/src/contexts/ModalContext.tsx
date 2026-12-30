@@ -13,15 +13,18 @@ export type ModalType =
 type ModalContextType = {
   activeModal: ModalType | null;
   setActiveModal: React.Dispatch<React.SetStateAction<ModalType | null>>;
+  activeTaskId: string | null;
+  setActiveTaskId: React.Dispatch<React.SetStateAction<string | null>>;
 };
 
 const ModalContext = createContext<ModalContextType | null>(null);
 
 export default function ModalProvider({ children }: { children: React.ReactNode }) {
   const [activeModal, setActiveModal] = useState<ModalType | null>(null);
+  const [activeTaskId, setActiveTaskId] = useState<string | null>(null);
 
   return (
-    <ModalContext.Provider value={{ activeModal, setActiveModal }}>
+    <ModalContext.Provider value={{ activeModal, setActiveModal, activeTaskId, setActiveTaskId }}>
       {children}
     </ModalContext.Provider>
   );
