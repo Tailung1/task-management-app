@@ -134,6 +134,7 @@ export default function CreateBoardModal() {
                 <input
                   value={column}
                   maxLength={255}
+                  aria-label={`Column name ${index + 1}`}
                   onChange={(e) => updateColumn(index, e.target.value)}
                   placeholder={`Column ${index + 1}`}
                   className='
