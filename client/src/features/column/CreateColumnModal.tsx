@@ -118,7 +118,7 @@ export default function CreateColumnModal({ board }: { board: Board }) {
               <button
                 type='button'
                 onClick={() => removeColumn(index)}
-                className='cursor-pointer pr-2 text-[#828FA3] hover:text-[#EA5555]2'
+                className='cursor-pointer pr-2 text-[#828FA3] hover:text-[#EA5555]'
                 aria-label={`Remove ${column || "column"}`}
               >
                 <X size={20} />
