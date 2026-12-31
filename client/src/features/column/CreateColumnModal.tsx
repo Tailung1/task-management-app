@@ -108,6 +108,7 @@ export default function CreateColumnModal({ board }: { board: Board }) {
                 {errors[index] && (
                   <span
                     id={`column-error-${index}`}
+                    role='alert'
                     className='pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-xs font-medium text-[#EA5555]'
                   >
                     {errors[index]}
