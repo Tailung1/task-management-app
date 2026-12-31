@@ -149,8 +149,12 @@ export const useUpdateTask = (boardId: string) => {
 export const useUpdateTaskStatus = (boardId: string) => {
   const queryClient = useQueryClient();
   return useMutation({
-    onMutate: (input: UpdateTaskStatusVariables) => {
-      queryClient.setQueryData<Board>(boardKeys.detail(boardId), (board) => {
+    onMutate: async (input: UpdateTaskStatusVariables) => {
+      const queryKey = boardKeys.detail(boardId);
+      await queryClient.cancelQueries({ queryKey });
+
+      const previousBoard = queryClient.getQueryData<Board>(queryKey);
+      queryClient.setQueryData<Board>(queryKey, (board) => {
         // Returning undefined skips the cache update and preserves existing data.
         if (!board) return board;
 
@@ -182,9 +186,16 @@ export const useUpdateTaskStatus = (boardId: string) => {
           ),
         };
       });
+
+      return { previousBoard };
     },
 
     mutationFn: (input: UpdateTaskStatusVariables) => updateTaskStatus(input),
+    onError: (_error, _input, context) => {
+      if (context?.previousBoard) {
+        queryClient.setQueryData(boardKeys.detail(boardId), context.previousBoard);
+      }
+    },
     onSettled: () => {
       queryClient.invalidateQueries({ queryKey: boardKeys.detail(boardId) });
     },
