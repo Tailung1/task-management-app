@@ -39,8 +39,10 @@ export default function TaskDetailsModal({ task, board }: TaskDetailsModalProps)
   };
 
   const handleTaskStatusUpdate = (columnId: string) => {
-    setActiveModal(null);
-    updateTaskStatusMutation.mutate({ taskId: task.id, columnId });
+    updateTaskStatusMutation.mutate(
+      { taskId: task.id, columnId },
+      { onSuccess: () => setActiveModal(null) },
+    );
   };
 
   return (
@@ -190,6 +192,11 @@ export default function TaskDetailsModal({ task, board }: TaskDetailsModalProps)
               </button>
             ))}
           </div>
+        )}
+        {updateTaskStatusMutation.isError && (
+          <p className='mt-3 text-sm text-red-500' role='alert'>
+            {updateTaskStatusMutation.error.message}
+          </p>
         )}
       </div>
     </div>
