@@ -8,8 +8,7 @@ export default function DeleteTaskModal({ taskId, boardId }: DeleteTaskVariables
 
   function handleDelete({ taskId, boardId }: DeleteTaskVariables) {
     if (deleteTask.isPending) return;
-    setActiveModal(null);
-    deleteTask.mutate({ taskId, boardId });
+    deleteTask.mutate({ taskId, boardId }, { onSuccess: () => setActiveModal(null) });
   }
 
   return (
