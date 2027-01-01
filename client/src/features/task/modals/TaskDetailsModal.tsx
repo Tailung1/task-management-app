@@ -181,8 +181,10 @@ export default function TaskDetailsModal({ task, board }: TaskDetailsModalProps)
               <button
                 key={column.id}
                 type='button'
+                aria-pressed={column.id === task.columnId}
+                disabled={column.id === task.columnId || updateTaskStatusMutation.isPending}
                 onClick={() => handleTaskStatusUpdate(column.id)}
-                className={`block w-full px-4 py-3 text-left text-sm transition hover:bg-gray-100 dark:hover:bg-[#20212C] ${
+                className={`block w-full px-4 py-3 text-left text-sm transition hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-60 dark:hover:bg-[#20212C] ${
                   column.id === task.columnId
                     ? "font-semibold text-[#E66A4E]"
                     : "text-[#20212C] dark:text-white"
