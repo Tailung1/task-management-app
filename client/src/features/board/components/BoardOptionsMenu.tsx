@@ -1,11 +1,15 @@
 type BoardOptionsMenuProps = {
+  id: string;
   onEdit: () => void;
   onDelete: () => void;
 };
 
-export default function BoardOptionsMenu({ onEdit, onDelete }: BoardOptionsMenuProps) {
+export default function BoardOptionsMenu({ id, onEdit, onDelete }: BoardOptionsMenuProps) {
   return (
-    <div className='absolute right-0 top-[120%] z-20 mt-2 w-40 rounded-lg border border-[#E4EBFA] bg-white p-2 shadow-lg dark:border-[#3E3F4E] dark:bg-[#2B2C37]'>
+    <div
+      id={id}
+      className='absolute right-0 top-[120%] z-20 mt-2 w-40 rounded-lg border border-[#E4EBFA] bg-white p-2 shadow-lg dark:border-[#3E3F4E] dark:bg-[#2B2C37]'
+    >
       <button
         type='button'
         onClick={onEdit}

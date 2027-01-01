@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
 import { ChevronDown, EllipsisVertical, LogOut, Plus } from "lucide-react";
 import logo from "../../../assets/images/logo.png";
 import { useSidebarContext } from "../../../contexts/SidebarContext";
@@ -17,6 +17,7 @@ export default function MobileHeader() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isLoggingOut, setIsLoggingOut] = useState(false);
   const isLoggingOutRef = useRef(false);
+  const menuId = useId();
   const activeBoard = useActiveBoard();
   const location = useLocation();
   const navigate = useNavigate();
@@ -85,6 +86,8 @@ export default function MobileHeader() {
             type='button'
             className='flex h-10 w-10 cursor-pointer items-center justify-center rounded-full text-[#828FA3] transition-colors hover:bg-[#F4F7FD] hover:text-[#D95D39] dark:hover:bg-[#20212C] dark:hover:text-[#F39A7E]'
             aria-label='More options'
+            aria-expanded={isMenuOpen}
+            aria-controls={isMenuOpen ? menuId : undefined}
             onClick={() => setIsMenuOpen((prev) => !prev)}
           >
             {" "}
@@ -92,6 +95,7 @@ export default function MobileHeader() {
           </button>{" "}
           {isMenuOpen && (
             <BoardOptionsMenu
+              id={menuId}
               onEdit={() => {
                 setIsMenuOpen(false);
                 setActiveModal("edit-board");
